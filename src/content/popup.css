@@ -35,8 +35,9 @@ progress { display: block; width: 100%; height: 6px; margin-top: 6px; accent-col
 .main { color: var(--bg); background: var(--accent); border-color: var(--accent); }
 button:disabled { opacity: 0.55; cursor: default; }
 .link { padding: 0; border: 0; text-decoration: underline; }
-.preview { position: relative; margin: 0 36px 12px 0; }
-.window .preview { margin-right: 0; }
+/* The space on the right belongs to the close button. */
+.preview { position: relative; max-width: calc(100% - 36px); margin: 0 0 12px; }
+.window .preview { max-width: 100%; }
 .preview canvas { display: block; width: 100%; height: 100%; border-radius: 6px; }
 .layer { position: absolute; left: 0; top: 0; }
 .outline { position: absolute; border: 2px solid #13a884; border-radius: 3px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.75); }

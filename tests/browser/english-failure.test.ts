@@ -1,15 +1,15 @@
 // A damaged installation: neither the translator nor the text reader can load.
 import { cpSync, linkSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
-import { drag, english, expect, finished, openArea, readDone, test, texts } from './fixture.ts';
+import { drag, english, expect, finished, from, openArea, readDone, test, texts } from './fixture.ts';
 
 const broken = '.cache/dist-broken', missing = /^(decoder|reader)/;
 test.use({ build: broken });
 test.setTimeout(90_000);
 test.beforeAll(() => {
-  const from = 'dist', folders = ['model', 'ocr'];
+  const folders = ['model', 'ocr'];
   rmSync(broken, { recursive: true, force: true });
   for (const d of folders) mkdirSync(`${broken}/${d}`, { recursive: true });
-  for (const f of readdirSync(from)) if (!folders.includes(f)) cpSync(`${from}/${f}`, `${broken}/${f}`);
+  for (const f of readdirSync(from)) if (!folders.includes(f)) cpSync(`${from}/${f}`, `${broken}/${f}`, { recursive: true });
   for (const d of folders) for (const f of readdirSync(`${from}/${d}`)) if (!missing.test(f)) linkSync(`${from}/${d}/${f}`, `${broken}/${d}/${f}`);
 });
 test('Roman Urdu stays and a clear message appears', async ({ ext }) => {

@@ -67,6 +67,9 @@ test('a moving picture stays as it was when the shortcut was pressed', async ({ 
   const t = (await ext.page.locator('#t').boundingBox())!;
   await drag(ext.page, 400, t.y - 6, 900, t.y + t.height + 6);
   expect((await readDone(ext.worker)).text).toBe('یہ ایک کتاب ہے۔');
+  // A wide preview must not cover the close button.
+  await press(ext.page, ext.worker, 'Close');
+  await expect.poll(() => look(ext.worker)).toBeNull();
 });
 
 test('Escape cancels, a click does nothing, Enter reads everything', async ({ ext }) => {

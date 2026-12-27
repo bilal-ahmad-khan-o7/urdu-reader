@@ -41,14 +41,19 @@ export interface Rect { x: number; y: number; w: number; h: number }
 /** What our closed picture card shows. The page itself cannot see any of this. */
 export interface Seen { text: string | null; marks: string[]; roman: string | null; english: string | null; busy: boolean; english_busy: boolean; all: string; buttons: Record<string, Rect>; outlines: { kind: string; rect: Rect }[]; card: Rect; preview: [number, number]; box: Rect | null; dir: string | null; progress: number | null; /** Colours in the picture: how many pixels of each. */ colours: Record<string, number> }
 
-export const test = base.extend<{ ext: Ext }, { shared: Shared; build: string; translator: 'real' | 'silent'; scale: number }>({
+/** The build to test. BUILD=<folder> picks another copy, such as the unpacked store package. */
+export const from = process.env.BUILD ?? 'dist';
+
+export const test = base.extend<{ ext: Ext }, { shared: Shared; build: string; translator: 'real' | 'silent'; scale: number; windowSize: { width: number; height: number; deviceScaleFactor: number } }>({
+  /** Window size of the test browser. */
+  windowSize: [{ width: 1000, height: 700, deviceScaleFactor: 1 }, { option: true, scope: 'worker' }],
   /** Windows display scaling: 1.5 is 150%. 0: leave it to the test browser. */
   scale: [0, { option: true, scope: 'worker' }],
-  build: ['dist', { option: true, scope: 'worker' }],
+  build: [from, { option: true, scope: 'worker' }],
   // 'silent' never starts the model, so that popup tests stay quick and light.
   translator: ['real', { option: true, scope: 'worker' }],
   // One browser per test worker; every test gets its own tab, and access is granted per tab.
-  shared: [async ({ build, translator, scale }, run) => {
+  shared: [async ({ build, translator, scale, windowSize }, run) => {
     let caption: Buffer | undefined, far = '';
     const answer = (req: IncomingMessage, res: ServerResponse) => {
       if (req.url === '/caption.png' && caption) return void res.writeHead(200, { 'content-type': 'image/png' }).end(caption);
@@ -64,7 +69,7 @@ export const test = base.extend<{ ext: Ext }, { shared: Shared; build: string; t
     far = `http://127.0.0.1:${(other.address() as AddressInfo).port}`; // another website, as far as the browser knows
     const dist = path.resolve(build);
     const context = await chromium.launchPersistentContext('', {
-      channel: 'chromium', headless: true, viewport: scale ? null : { width: 1000, height: 700 },
+      channel: 'chromium', headless: true, ...(scale ? { viewport: null } : { viewport: { width: windowSize.width, height: windowSize.height }, deviceScaleFactor: windowSize.deviceScaleFactor }),
       args: [`--disable-extensions-except=${dist}`, `--load-extension=${dist}`, '--enable-unsafe-extension-debugging',
         '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost , EXCLUDE 127.0.0.1', ...(scale ? [`--force-device-scale-factor=${scale}`, '--window-size=1300,900'] : [])], // no internet for the whole browser, hidden pages included
     });

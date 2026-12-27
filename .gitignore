@@ -8,5 +8,6 @@ dist/
 .cache/
 test-results/
 playwright-report/
+release/
 *.zip
 *.log

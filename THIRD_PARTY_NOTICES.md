@@ -1,6 +1,6 @@
 # Third-party notices
 
-The licences below all allow free public distribution. One question is still open: the pages of PG-OCR, the text reader, do not say what it was trained on.
+The licences below all allow free public distribution.
 
 ## Shipped inside the extension
 
@@ -28,15 +28,18 @@ The licences below all allow free public distribution. One question is still ope
 ### PG-OCR Urdu v1 and its shared line finder (text in images)
 - Source: https://huggingface.co/loay/pg-ocr-urdu-v1, revision 375e323777f24ea68a5d2b34d09d40b7fdcd8318, and https://huggingface.co/loay/pg-ocr-shared-v1, revision c426844914311563b95d18ebf27262caaa5ffdb0
 - Licence: Apache-2.0, copyright 2026 loay, included as `LICENSE-APACHE-2.0.txt`. The files are not modified; `model_int8.onnx` and `det_dbnet_v2.onnx` were renamed to `reader.onnx` and `finder.onnx`.
-- Their pages do not describe the training data. This must be settled before publishing.
+- Their pages do not describe the training data.
 
 ### ONNX Runtime Web
 - Source: https://github.com/microsoft/onnxruntime
-- Licence: MIT, copyright (c) Microsoft Corporation (text below). Its own third-party notices: https://github.com/microsoft/onnxruntime/blob/main/ThirdPartyNotices.txt
+- Licence: MIT, copyright (c) Microsoft Corporation (text below). The licences of the parts it is made of are included as `onnxruntime-ThirdPartyNotices.txt` (from release 1.32.0).
 
 ### Hugging Face tokenizers (JavaScript)
 - Source: https://github.com/huggingface/tokenizers.js
 - Licence: Apache-2.0, included as `LICENSE-APACHE-2.0.txt`. Not modified.
+
+### Icon
+- The letter ٹ was drawn with the font Noto Nastaliq Urdu (OFL 1.1). The font itself is not included.
 
 ### MIT licence text
 
@@ -55,7 +58,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 | PaddleOCR PP-OCRv5 Arabic reader and line finder, PaddlePaddle (Stage 3a comparison) | Apache-2.0 |
 | Tesseract Urdu and English data; tesseract.js and its core (Stage 3a comparison) | Apache-2.0 (repackaged data: MIT) |
 | Fonts Noto Nastaliq Urdu, Gulzar, Noto Naskh Arabic, Amiri, Scheherazade New (generated test images) | OFL 1.1 |
-| 10 background photos (generated test images), listed in `tools/ocr/photos.lock.json` | CC0 1.0 |
+| 10 background photos (generated test images, store screenshots), listed in `tools/ocr/photos.lock.json` | CC0 1.0 |
 
 ## Development tools, not shipped
 

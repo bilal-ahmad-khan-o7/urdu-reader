@@ -8,6 +8,14 @@ const manifest = JSON.parse(readFileSync(`${DIST}/manifest.json`, 'utf8'));
 for (const p of manifest.permissions) if (!ALLOWED.includes(p)) problems.push(`permission not allowed: ${p}`);
 for (const k of ['host_permissions', 'optional_host_permissions', 'content_scripts', 'externally_connectable', 'web_accessible_resources']) if (manifest[k]) problems.push(`manifest has ${k}`);
 if (!manifest.content_security_policy.extension_pages.includes("connect-src 'self'")) problems.push('network is not blocked by the security policy');
+if (manifest.name.length > 75) problems.push('name is over 75 characters');
+if (manifest.description.length > 132) problems.push('description is over 132 characters');
+if (manifest.version !== JSON.parse(readFileSync('package.json', 'utf8')).version) problems.push('manifest.json and package.json have different versions');
+for (const size of [16, 32, 48, 128]) {
+  const file = manifest.icons?.[size], png = file && files.some((f) => f.replaceAll('\\', '/') === file) ? readFileSync(`${DIST}/${file}`) : undefined;
+  if (png?.toString('latin1', 1, 4) !== 'PNG' || png.readUInt32BE(16) !== size || png.readUInt32BE(20) !== size) problems.push(`icon of ${size} pixels is missing or has another size`);
+}
+for (const f of ['THIRD_PARTY_NOTICES.md', 'LICENSE-APACHE-2.0.txt', 'onnxruntime-ThirdPartyNotices.txt']) if (!files.includes(f)) problems.push(`licence text is missing: ${f}`);
 for (const f of Object.keys(JSON.parse(readFileSync('src/ocr/files.json', 'utf8')))) if (!files.some((x) => x.replaceAll('\\', '/') === `ocr/${f}`)) problems.push(`text reader file is missing: ${f}`);
 if (!files.includes('ort-wasm-simd-threaded.wasm') || !files.some((f) => f.endsWith('.onnx'))) problems.push('translation files are missing');
 for (const f of files) {

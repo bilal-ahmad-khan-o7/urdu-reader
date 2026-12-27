@@ -252,7 +252,7 @@ function read(job: Job): void {
   const send = (message: FromCard) => void chrome.runtime.sendMessage(message);
 
   const preview = el('div', { className: 'preview' }, job.picture);
-  Object.assign(preview.style, { width: `min(100%, ${Math.round(Math.min(width, 366, (170 * width) / height))}px)`, aspectRatio: `${width} / ${height}` });
+  Object.assign(preview.style, { width: `${Math.round(Math.min(width, 366, (170 * width) / height))}px`, aspectRatio: `${width} / ${height}` });
   const body = el('div', { className: 'body' });
   const again = el('button', { type: 'button', className: 'again' }, job.marked ? 'Select the area again' : 'Missed something? Select the area');
   again.addEventListener('click', job.again);

@@ -1,15 +1,15 @@
 // The hidden page with both models closes itself when nothing has been asked for a while. Same code, shorter wait.
 import { build } from 'esbuild';
 import { cpSync, linkSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
-import { drag, englishDone, expect, openArea, test } from './fixture.ts';
+import { drag, englishDone, expect, from, openArea, test } from './fixture.ts';
 
 const quick = '.cache/dist-idle', WAIT = 4_000;
 test.use({ build: quick });
 test.setTimeout(90_000);
 test.beforeAll(async () => {
   rmSync(quick, { recursive: true, force: true });
-  for (const d of ['model', 'ocr']) { mkdirSync(`${quick}/${d}`, { recursive: true }); for (const f of readdirSync(`dist/${d}`)) linkSync(`dist/${d}/${f}`, `${quick}/${d}/${f}`); }
-  for (const f of readdirSync('dist')) if (f !== 'model' && f !== 'ocr') cpSync(`dist/${f}`, `${quick}/${f}`);
+  for (const d of ['model', 'ocr']) { mkdirSync(`${quick}/${d}`, { recursive: true }); for (const f of readdirSync(`${from}/${d}`)) linkSync(`${from}/${d}/${f}`, `${quick}/${d}/${f}`); }
+  for (const f of readdirSync(from)) if (f !== 'model' && f !== 'ocr') cpSync(`${from}/${f}`, `${quick}/${f}`, { recursive: true });
   await build({
     entryPoints: { offscreen: 'src/offscreen/main.ts' }, outdir: quick, bundle: true, minify: true, format: 'esm', target: 'chrome120', logLevel: 'warning', allowOverwrite: true,
     plugins: [{ name: 'shorter', setup: (b) => { b.onLoad({ filter: /offscreen[\\/]main\.ts$/ }, ({ path }) => {

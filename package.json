@@ -1,6 +1,6 @@
 {
   "name": "urdu-roman-english-extension",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,7 @@
     "test": "vitest run",
     "test:browser": "node tools/build.mjs && playwright test",
     "check:package": "node tools/check-package.mjs",
+    "package": "node tools/build.mjs && node tools/package.mjs",
     "data": "node tools/fetch-data.mjs && node tools/build-lexicon.mjs",
     "models": "node tools/fetch-models.mjs",
     "evaluate": "node tools/evaluate.mjs"

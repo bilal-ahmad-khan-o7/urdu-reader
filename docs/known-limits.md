@@ -29,7 +29,7 @@ Not handled, so the most common spelling is always used: عالم (aalim / aalam
 
 Measured in the [stage 4 report](stage4-report.md).
 
-- Reading is much more reliable when you select the area than when the whole image is read. On whole pictures the caption was half or fully missed in 9 of 62 test images, mostly thin white or yellow text straight over a photo.
+- Reading is much more reliable when you select the area than when the whole image is read. On whole pictures the caption was half or fully missed in 9 of 62 test images, mostly thin white or yellow text straight over a photo. Thick white letters over bright or busy parts (city lights, waves) can fail too, even with a selected area. The card then says that the text is unclear or not readable.
 - The reader marks words it is unsure of, but not every mistake: on test images about 4 in 10 misread words in a selected area had no mark. Always compare the text with the picture.
 - Lost spaces are the most common mistake that goes unmarked (two words become one).
 - In lines that are half Urdu and half English, the word order is sometimes wrong.

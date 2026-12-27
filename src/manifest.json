@@ -2,12 +2,13 @@
   "manifest_version": 3,
   "name": "Urdu to Roman Urdu and English",
   "short_name": "Urdu Reader",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "Turns Urdu text, on pages and in images, into Roman Urdu and English. Works offline on your computer.",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
   "minimum_chrome_version": "120",
   "permissions": ["activeTab", "scripting", "contextMenus", "offscreen"],
   "background": { "service_worker": "background.js" },
-  "action": { "default_title": "Urdu to Roman Urdu and English", "default_popup": "toolbar.html" },
+  "action": { "default_title": "Urdu to Roman Urdu and English", "default_popup": "toolbar.html", "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" } },
   "commands": {
     "select-area": {
       "suggested_key": { "default": "Alt+A" },

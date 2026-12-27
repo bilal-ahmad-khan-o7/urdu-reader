@@ -11,13 +11,16 @@ A Chrome extension that works offline. It turns Urdu into Roman Urdu and English
 | `npm test` | Unit tests |
 | `npm run test:browser` | Tests the built extension in a real browser (see below) |
 | `npm run evaluate` | Accuracy and coverage scores (needs `npm run data`) |
-| `npm run check:package` | Checks permissions, remote code, stray files and notices |
+| `npm run check:package` | Checks permissions, remote code, icons, stray files and notices |
+| `npm run package` | Builds, checks, and writes the ZIP file for the Chrome Web Store to `release/` |
 
 The test browser (about 690 MB) is kept on this drive. In PowerShell, run `$env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.cache\browsers"` first, and once `npx playwright install chromium --no-shell`.
 
+To run the browser tests on the unpacked ZIP file instead of `dist/`, set `BUILD` to its folder. To make the store pictures again, run `npx playwright test -c tools/store`.
+
 To add a language, create `src/languages/<code>/` with a `LanguagePack` (see `src/core/types.ts`) and add it to `src/core/registry.ts`.
 
-How the models were chosen is in the reports for [translation](docs/stage2-report.md) and [reading images](docs/stage3a-report.md). The reader is easy to swap: see `src/ocr/reader.ts`. Open questions are in [before publishing](docs/before-publishing.md).
+How the models were chosen is in the reports for [translation](docs/stage2-report.md) and [reading images](docs/stage3a-report.md). The reader is easy to swap: see `src/ocr/reader.ts`. What is left to do before publishing, and one open question, are in [before publishing](docs/before-publishing.md).
 
 The [300 most common words](docs/common-words.md) and the [fixed expressions](docs/phrases.md) are listed for review.
 

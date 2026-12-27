@@ -2,7 +2,7 @@
 import { build } from 'esbuild';
 import { cpSync, linkSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
-import { drag, englishDone, expect, look, openArea, press, readDone, test, type Ext } from './fixture.ts';
+import { drag, englishDone, expect, type Ext, from, look, openArea, press, readDone, test } from './fixture.ts';
 
 const fake = '.cache/dist-fake';
 test.use({ build: fake });
@@ -11,8 +11,8 @@ test.setTimeout(60_000);
 test.beforeAll(async () => {
   rmSync(fake, { recursive: true, force: true });
   mkdirSync(`${fake}/model`, { recursive: true });
-  for (const f of readdirSync('dist')) if (f !== 'model' && f !== 'ocr') cpSync(`dist/${f}`, `${fake}/${f}`);
-  for (const f of readdirSync('dist/model')) linkSync(`dist/model/${f}`, `${fake}/model/${f}`);
+  for (const f of readdirSync(from)) if (f !== 'model' && f !== 'ocr') cpSync(`${from}/${f}`, `${fake}/${f}`, { recursive: true });
+  for (const f of readdirSync(`${from}/model`)) linkSync(`${from}/model/${f}`, `${fake}/model/${f}`);
   await build({
     entryPoints: { offscreen: 'src/offscreen/main.ts' }, outdir: fake, bundle: true, minify: true, format: 'esm', target: 'chrome120', logLevel: 'warning', allowOverwrite: true,
     plugins: [{ name: 'swap', setup: (b) => { b.onResolve({ filter: /ocr\/reader\.ts$/ }, () => ({ path: path.resolve('tests/fixtures/fake-reader.ts') })); } }],

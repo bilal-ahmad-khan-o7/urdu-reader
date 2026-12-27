@@ -24,7 +24,8 @@ test.skipIf(!here)(`${note}no committed file holds text from the images`, () => 
     const w = plain(l.split('\t')[5]!.replaceAll('|', ' ')).trim().split(' ');
     for (let i = 0; i + 3 <= w.length; i++) parts.add(` ${w.slice(i, i + 3).join(' ')} `);
   }
-  const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).trim().split('\n').filter((f) => existsSync(f) && !/package-lock|data\/(words|names)\.json|\.png$/.test(f));
+  // Microsoft's unmodified licence text shares three everyday English words with one of the images.
+  const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).trim().split('\n').filter((f) => existsSync(f) && !/package-lock|data\/(words|names)\.json|\.png$|^licences\/onnxruntime-ThirdPartyNotices\.txt$/.test(f));
   const found = files.flatMap((f) => { const t = plain(readFileSync(f, 'utf8')); return [...parts].filter((p) => t.includes(p)).map(() => f); });
   expect([...new Set(found)]).toEqual([]);
 });
