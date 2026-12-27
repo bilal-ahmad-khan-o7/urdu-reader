@@ -181,3 +181,13 @@ test('works offline, makes no network requests, and has no access without a clic
   expect(requests).toEqual([]);
   expect(await ext.worker.evaluate(() => fetch('https://example.com').then(() => 'reached', () => 'blocked'))).toBe('blocked');
 });
+
+test('the toolbar menu shows the current shortcut and a way to change it', async ({ ext }) => {
+  await ext.page.setViewportSize({ width: 290, height: 240 });
+  await ext.page.goto(`chrome-extension://${ext.id}/toolbar.html`);
+  await expect(ext.page.locator('#key')).toHaveText('Alt+U'); // what Chrome really assigned
+  await ext.page.screenshot({ path: 'test-results/toolbar.png' });
+  const opened = ext.context.waitForEvent('page');
+  await ext.page.getByRole('button', { name: 'Change' }).click();
+  expect((await opened).url()).toBe('chrome://extensions/shortcuts');
+});

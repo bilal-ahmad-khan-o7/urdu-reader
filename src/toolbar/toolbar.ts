@@ -5,4 +5,9 @@ document.getElementById('run')!.addEventListener('click', async () => {
   window.close();
 });
 const command = (await chrome.commands.getAll()).find((c) => c.name === 'romanize-selection');
-document.getElementById('key')!.textContent = command?.shortcut ? ` or press ${command.shortcut}` : '';
+// Empty when Chrome could not assign it, for example because another extension already uses it.
+document.getElementById('key')!.textContent = command?.shortcut || 'not set';
+document.getElementById('change')!.addEventListener('click', async () => {
+  await chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
+  window.close();
+});

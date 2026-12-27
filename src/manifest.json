@@ -10,7 +10,7 @@
   "action": { "default_title": "Urdu to Roman Urdu and English", "default_popup": "toolbar.html" },
   "commands": {
     "romanize-selection": {
-      "suggested_key": { "default": "Alt+Shift+U" },
+      "suggested_key": { "default": "Alt+U" },
       "description": "Show the selected Urdu text in Roman Urdu and English"
     }
   },
