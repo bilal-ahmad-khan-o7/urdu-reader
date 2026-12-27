@@ -28,7 +28,7 @@ Not handled, so the most common spelling is always used: عالم (aalim / aalam
 ## Other limits
 
 - Words missing from the list are spelled by letter rules. Urdu does not write short vowels, so roughly half of these guesses differ from how people write them. Foreign names and English loanwords suffer most (پرنٹرز, کیٹالن).
-- Fixed Arabic expressions are read as a whole ([list](phrases.md)). Inside a longer sentence their English comes from the translator and is often wrong. A person named انشاء اللہ خان is read as "Inshallah Khan".
+- Fixed Arabic expressions are read as a whole ([list](phrases.md)). At the start of a sentence their fixed English meaning is used. In the middle or at the end the English comes from the translator and can be wrong: کن فیکون becomes "kin phakon". If a sentence begins with a phrase but only talks about it, with other words in between (الحمدللہ ہر حال میں کہنا چاہیے), it is misread as someone saying it. A person named انشاء اللہ خان is read as "Inshallah Khan".
 - Names inside a sentence are not capitalized.
 - A full name is recognised only if every word is among about 1,000 listed names.
 - With the keyboard shortcut, text in an embedded frame from another website cannot be read. Right-clicking the selection works.

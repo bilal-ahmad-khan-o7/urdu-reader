@@ -43,6 +43,15 @@ export interface LanguagePack {
   translation: TranslationSettings;
 }
 
+/** A fixed expression at the start of a sentence, whose meaning is known. */
+export interface Opening {
+  english: string;
+  /** Number of characters it takes up. */
+  length: number;
+  /** How it joins the rest of the sentence. Not set: only use it when nothing follows. */
+  joins?: ',' | '.';
+}
+
 export interface TranslationSettings {
   /** The translation model's own name for the language. */
   tag: string;
@@ -54,4 +63,6 @@ export interface TranslationSettings {
   clean(text: string): string;
   /** The exact form the model was trained on. */
   prepare(text: string): string;
+  /** Finds a fixed expression at the very start of a cleaned sentence. */
+  opening(sentence: string): Opening | undefined;
 }

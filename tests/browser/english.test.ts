@@ -46,6 +46,14 @@ test('copying English, mixed text, names and possible names', async ({ ext }) =>
   await expect(texts(ext.page).nth(2)).toHaveText('Ayesha Khan');
 });
 
+test('a fixed expression at the start of a sentence keeps its known meaning', async ({ ext }) => {
+  await ext.page.goto(ext.url + '/english');
+  await ext.use('#opens');
+  await finished(ext.page);
+  await expect(texts(ext.page).nth(1)).toHaveText('Assalam o alaikum, ye ek kitaab hai.');
+  await expect(texts(ext.page).nth(2)).toHaveText(/^Peace be upon you\. (It|This) is a book\.$/);
+});
+
 test('long text fills in sentence by sentence; closing the popup stops the work', async ({ ext }) => {
   await ext.page.goto(ext.url + '/english');
   await ext.use('#long');

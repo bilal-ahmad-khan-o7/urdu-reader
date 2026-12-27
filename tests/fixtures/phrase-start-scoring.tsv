@@ -1,0 +1,22 @@
+# SCORING ONLY: never tune on these. Written by Claude (an AI) before the sentence-start rule existed.
+# kind (opens = the phrase is said to someone; mentioned = the phrase is only talked about)	sentence	reference
+opens	السلام علیکم! کیا حال ہے؟	Peace be upon you. How are you?
+opens	وعلیکم السلام بھائی، سب خیریت ہے۔	And peace be upon you too, brother. All is well.
+opens	انشاءاللہ اگلے سال ہم حج پر جائیں گے۔	If Allah wills, we will go on Hajj next year.
+opens	ان شاء اللہ سب ٹھیک ہو جائے گا	If Allah wills, everything will be fine
+opens	ماشاءاللہ، کتنا پیارا بچہ ہے!	As Allah has willed, what a lovely child!
+opens	ما شاء اللہ احمد نے پہلی پوزیشن حاصل کی ہے۔	As Allah has willed, Ahmed has come first.
+opens	الحمد للہ ہمارا نیا گھر مکمل ہو گیا ہے۔	All praise is for Allah. Our new house is complete.
+opens	سبحان اللہ! آج کی صبح بہت حسین ہے۔	Glory be to Allah. This morning is very beautiful.
+opens	جزاک اللہ خیر، آپ کا تحفہ بہت پسند آیا۔	May Allah reward you with good. I liked your gift very much.
+opens	استغفر اللہ لوگ کتنا جھوٹ بولتے ہیں۔	I seek forgiveness from Allah. How much people lie.
+opens	انا للہ وانا الیہ راجعون۔ ہمارے استاد کا انتقال ہو گیا۔	Indeed, we belong to Allah, and indeed, to Him we will return. Our teacher has passed away.
+opens	بسم اللہ، کھانا شروع کریں۔	In the name of Allah, start eating.
+opens	اللہ حافظ، اپنا خیال رکھنا۔	May Allah protect you. Take care of yourself.
+mentioned	اللہ اکبر کے نعروں سے مسجد گونج اٹھی۔	The mosque echoed with chants of Allahu Akbar.
+mentioned	السلام علیکم کہنا اچھی عادت ہے۔	Saying Assalam o alaikum is a good habit.
+mentioned	بسم اللہ پڑھ کر کھانا شروع کرو۔	Say Bismillah and start eating.
+mentioned	کن فیکون کا مطلب کیا ہے؟	What is the meaning of Kun fayakun?
+mentioned	سبحان اللہ لکھنے کا صحیح طریقہ یہ ہے۔	This is the correct way to write Subhanallah.
+mentioned	"ان شاء اللہ" ایک عربی جملہ ہے۔	"Inshallah" is an Arabic phrase.
+mentioned	الحمدللہ ہر حال میں کہنا چاہیے۔	One should say Alhamdulillah in every situation.

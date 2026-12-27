@@ -1,5 +1,6 @@
 // Fixed expressions, mostly Arabic, that must be read as a whole. The list is phrases.json.
-import { normalize } from './normalize.ts';
+import type { Opening } from '../../core/types.ts';
+import { normalize, stripMarks, WORD } from './normalize.ts';
 
 export interface Phrase {
   /** The phrase and other common ways of writing it. Spaces and letter forms do not matter. */
@@ -7,6 +8,8 @@ export interface Phrase {
   roman: string;
   /** Fixed meaning, used when the phrase is the whole selection. */
   english: string;
+  /** Set if people begin a sentence with it: joined to the rest with a comma, or as a sentence of its own. */
+  opens?: ',' | '.';
 }
 
 /** Ignores everything that varies between writers: spaces, marks, hamza, and the forms of alef and round te. */
@@ -27,5 +30,21 @@ export function createPhraseFinder(list: Phrase[]) {
       if (phrase) found = { phrase, length: i - from + 1 };
     }
     return found;
+  };
+}
+
+// After these the phrase is only being mentioned: "اللہ اکبر کے نعرے" (chants of ...), "بسم اللہ پڑھو" (say ...).
+const MENTIONED = /^(?:(?:کا|کی|کے|کو|سے|پر|نے|تک|والا|والی|والے|ہی|بھی|ہے|تھا|یا|نامی|جیسا|جیسے)$|(?:کہ(?!اں|انی)|پڑھ|لکھ|بول))/;
+
+export function createOpeningFinder(list: Phrase[]) {
+  const phraseAt = createPhraseFinder(list);
+  /** The fixed phrase that a sentence begins with, unless the sentence is about the phrase itself. */
+  return (sentence: string): Opening | undefined => {
+    const words = [...sentence.matchAll(WORD)].map((m) => ({ key: stripMarks(m[0]), start: m.index, end: m.index + m[0].length }));
+    const match = words[0]?.start === 0 ? phraseAt(sentence, words, 0) : undefined;
+    if (!match) return undefined;
+    const { end } = words[match.length - 1]!, next = words[match.length];
+    if (next && !sentence.slice(end, next.start).trim() && MENTIONED.test(next.key)) return undefined;
+    return { english: match.phrase.english, length: end, ...(match.phrase.opens && { joins: match.phrase.opens }) };
   };
 }

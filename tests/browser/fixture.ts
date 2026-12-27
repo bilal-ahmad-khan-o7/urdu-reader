@@ -11,7 +11,7 @@ const PAGES: Record<string, string> = {
   '/hostile': `<style>${HOSTILE}</style><p id="ur">محبت</p>`,
   '/html': `<p id="ur">&lt;img src=x onerror="window.hacked=1"&gt; محبت &lt;script&gt;window.hacked=1&lt;/script&gt;</p>`,
   '/dialog': `<dialog id="d"><p id="ur">محبت</p></dialog><script nonce="n">d.showModal()</script>`,
-  '/english': `<p id="book">یہ ایک کتاب ہے۔</p><p id="mixed">I miss the بارش in my city</p><p id="maybe">نور</p><p id="name">عائشہ خان</p><p id="long">${'یہ ایک کتاب ہے۔ وہ گھر جا رہا ہے۔ '.repeat(20)}</p>`,
+  '/english': `<p id="book">یہ ایک کتاب ہے۔</p><p id="mixed">I miss the بارش in my city</p><p id="maybe">نور</p><p id="name">عائشہ خان</p><p id="opens">السلام علیکم، یہ ایک کتاب ہے۔</p><p id="long">${'یہ ایک کتاب ہے۔ وہ گھر جا رہا ہے۔ '.repeat(20)}</p>`,
   '/bottom': `<div style="height:150vh"></div><p id="ur" style="text-align:right">محبت</p>`,
   '/frame': `<p>outer</p><iframe id="f" srcdoc="<p id='ur'>محبت</p>"></iframe>`,
 };

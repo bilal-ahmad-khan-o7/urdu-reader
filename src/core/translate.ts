@@ -12,6 +12,10 @@ const MAX_WORDS = 60; // far below the model's limit, so nothing is cut off
 /** After these words a noun needs no article of its own: "my the book". */
 const DETERMINER = /\b(?:a|an|the|my|your|his|her|its|our|their|this|that|these|those|every|each|no|any|some)\s*$/i;
 
+/** Words that only have a capital because they began a sentence. Anything else could be a name. */
+const ORDINARY = /^(?:The|An?|We|You|He|She|It|They|This|That|These|Those|There|My|Your|His|Her|Its|Our|Their|In|On|At|By|From|With|For|To|All|Every|Everything|Everyone|What|How|When|Where|Who|Why|Now|Today|Tomorrow|Next|Start|Let|Do|If|And|But|So)\b/;
+const CLOSING = /["'”’»)\]]+$/;
+
 const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 0;
 
 /** Splits text but keeps every character, so that joining the parts gives the text back. */
@@ -50,7 +54,7 @@ export function sentences(text: string, end: RegExp): string[] {
 
 /** `onProgress` receives the English so far after each sentence; returning false stops the work. */
 export async function translateText(raw: string, language: LanguagePack, translate: TranslateSentence, onProgress?: (soFar: string) => Promise<boolean>): Promise<string> {
-  const { word, sentenceEnd, clean, prepare } = language.translation;
+  const { word, sentenceEnd, clean, prepare, opening } = language.translation;
   const has = (text: string) => count(text, word) > 0;
 
   async function plain(text: string): Promise<string> {
@@ -76,9 +80,27 @@ export async function translateText(raw: string, language: LanguagePack, transla
     return out;
   }
 
+  /** A sentence that begins with a fixed expression: its known meaning, then only the rest is translated. */
+  async function withOpening(text: string): Promise<string | undefined> {
+    const [, quote = '', body = ''] = /^(["'“‘«([]*)([\s\S]*)$/.exec(text) ?? [];
+    const found = opening(body);
+    if (!found) return undefined;
+    const tail = body.slice(found.length), close = CLOSING.exec(tail)?.[0] ?? '';
+    if (!/[\p{L}\p{N}]/u.test(tail)) return quote + (tail.includes('!') ? found.english.replace(/\.$/, '!') : found.english) + close;
+    // A quoted phrase inside a longer sentence is being talked about.
+    if (!found.joins || /^\s*["'”’»)\]]/.test(tail)) return undefined;
+    const rest = tail.replace(/^[^\p{L}\p{N}"'“‘«(]+/u, '');
+    const english = await sentence(quote && close ? rest.slice(0, -close.length) : rest);
+    const joined = found.joins === '.' ? `${found.english} ${english}`
+      : `${found.english.replace(/\.$/, ',')} ${ORDINARY.test(english) ? english.charAt(0).toLowerCase() + english.slice(1) : english}`;
+    return quote + joined + (quote && close);
+  }
+
   async function sentence(text: string): Promise<string> {
     if (!has(text)) return text;
     const [, before = '', middle = '', after = ''] = /^(\s*)([\s\S]*?)(\s*)$/.exec(text) ?? [];
+    const opened = await withOpening(middle);
+    if (opened !== undefined) return before + opened + after;
     const latin = middle.match(LATIN) ?? [];
     if (!latin.length) return before + (await plain(middle)) + after;
     if (latin.length < count(middle, word)) {

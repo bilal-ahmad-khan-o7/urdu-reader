@@ -1,6 +1,8 @@
 // Every fixed expression: its exact Roman spelling and meaning, in every way people write it.
 import { describe, expect, test } from 'vitest';
 import { processText } from '../../src/core/process.ts';
+import { translateText } from '../../src/core/translate.ts';
+import { urdu } from '../../src/languages/ur/index.ts';
 import list from '../../src/languages/ur/phrases.json' with { type: 'json' };
 import type { Phrase } from '../../src/languages/ur/phrases.ts';
 
@@ -76,6 +78,30 @@ test('several phrases in a row, also on separate lines', () => {
   expect(read('بسم اللہ۔ الحمدللہ')).toMatchObject({ roman: 'Bismillah. Alhamdulillah', english: 'In the name of Allah. All praise is for Allah.' });
   expect(read('سبحان اللہ\nالحمد للہ').english).toBe('Glory be to Allah.\nAll praise is for Allah.');
   expect(read('بسم اللہ\nالرحمن الرحیم').english).toBe('In the name of Allah, the Most Gracious, the Most Merciful.');
+});
+describe('a phrase at the start of a sentence', () => {
+  /** Runs the real path with a stand-in translator that answers from a list. */
+  const english = async (text: string, answers: Record<string, string> = {}) => {
+    const asked: string[] = [];
+    const out = await translateText(text, urdu, async (s) => { asked.push(s); return answers[s] ?? '?'; });
+    return { out, asked };
+  };
+  test('its fixed meaning is used and only the rest is translated', async () => {
+    expect(await english('السلام علیکم، آپ کیسے ہیں؟', { 'آپ کیسے ہیں ؟': 'How are you ?' })).toEqual({ out: 'Peace be upon you. How are you?', asked: ['آپ کیسے ہیں ؟'] });
+    expect((await english('ان شاء اللہ ہم کل ملیں گے۔', { 'ہم کل ملیں گے ۔': 'We will meet tomorrow .' })).out).toBe('If Allah wills, we will meet tomorrow.');
+    expect((await english('إن شاء الله احمد آئے گا', { 'احمد آئے گا': 'Ahmed will come .' })).out).toBe('If Allah wills, Ahmed will come'); // a name keeps its capital
+  });
+  test('it works in later sentences, on new lines and inside quotes', async () => {
+    expect((await english('ایک کتاب۔ الحمد للہ میں ٹھیک ہوں۔\nسبحان اللہ!', { 'ایک کتاب ۔': 'A book .', 'میں ٹھیک ہوں ۔': 'I am fine .' })).out).toBe('A book. All praise is for Allah. I am fine.\nGlory be to Allah!');
+    expect((await english('"السلام علیکم، آپ کیسے ہیں؟"', { 'آپ کیسے ہیں ؟': 'How are you ?' })).out).toBe('"Peace be upon you. How are you?"');
+  });
+  test.each(['اللہ اکبر کے نعرے لگے', 'بسم اللہ پڑھو', 'کن فیکون کا مطلب', '"ان شاء اللہ" ایک جملہ ہے', 'علیہ السلام آئے'])('left to the translator when only mentioned: %s', async (text) => {
+    const { asked } = await english(text);
+    expect(asked).toHaveLength(1);
+    expect(asked[0]!.replace(/[" ]/g, '')).toBe(text.replace(/[" ]/g, ''));
+  });
+  test('"where" and "story" are not forms of "say"', async () => expect((await english('السلام علیکم کہاں ہو؟')).asked).toEqual(['کہاں ہو ؟']));
+  test('in the middle of a sentence nothing changes', async () => expect((await english('میں کل انشاءاللہ جاؤں گا')).asked).toEqual(['میں کل انشاءاللہ جاؤں گا']));
 });
 test('part of a phrase is not a phrase', () => {
   expect(read('اللہ').roman).toBe('Allah');
