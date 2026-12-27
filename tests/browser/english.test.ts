@@ -34,6 +34,7 @@ test('copying English, mixed text, names and possible names', async ({ ext }) =>
   await ext.use('#mixed');
   await finished(ext.page);
   await expect(texts(ext.page).nth(2)).toHaveText('I miss the rain in my city');
+  await expect(texts(ext.page).first()).toHaveCSS('direction', 'ltr'); // mostly English
   await ext.page.screenshot({ path: 'test-results/popup-english.png' });
   await card(ext.page).getByRole('button', { name: 'Copy English' }).click();
   await expect.poll(() => ext.page.evaluate(() => navigator.clipboard.readText())).toBe('I miss the rain in my city');

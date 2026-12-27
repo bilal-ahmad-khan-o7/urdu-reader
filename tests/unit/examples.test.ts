@@ -20,6 +20,10 @@ test.each([
 });
 
 test('a full name repeats its spelling as English', () => expect(processText('عائشہ خان')).toMatchObject({ english: 'Ayesha Khan' }));
+test('mostly English text is laid out left to right, Urdu text right to left', () => {
+  expect(processText('I miss the بارش in my city')).toMatchObject({ dir: 'ltr' });
+  expect(processText('میں نے Facebook پر تصویر دیکھی')).toMatchObject({ dir: 'rtl' });
+});
 test('errors are plain messages', () => {
   expect(processText('  ')).toMatchObject({ kind: 'error' });
   expect(processText('hello')).toMatchObject({ kind: 'error', message: expect.stringContaining('No Urdu') });

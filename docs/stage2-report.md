@@ -56,7 +56,7 @@ Three runs each in the built extension, on an AMD Ryzen 5 3400G, using 4 threads
 - Both models loaded and translated "یہ ایک کتاب ہے۔" as "It is a book." in the real extension with the network blocked.
 - Roman Urdu was on screen while the translator was still loading, and stayed when a model file was deliberately missing.
 - The translator receives the original Urdu, never the Roman spelling (unit test).
-- 55 of 55 unit tests, 19 of 19 browser tests and the package check passed.
+- 56 of 56 unit tests, 19 of 19 browser tests and the package check passed.
 
 ## Known failures
 

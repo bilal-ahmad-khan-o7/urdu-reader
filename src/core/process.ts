@@ -15,8 +15,10 @@ export function processText(raw: string): View {
   const language = detectLanguage(text);
   if (!language) return { kind: 'error', message: 'No Urdu text was found in the selection.' };
   const { roman, name, nameRoman } = language.romanize(text);
+  // Text that is mostly English reads left to right, even with a few words of the other script inside.
+  const own = text.match(language.translation.word)?.length ?? 0, latin = text.match(/\p{Script=Latin}+/gu)?.length ?? 0;
   return {
-    kind: 'result', id: crypto.randomUUID(), original: text, dir: language.dir, romanLabel: language.romanLabel, roman, name,
+    kind: 'result', id: crypto.randomUUID(), original: text, dir: latin > own ? 'ltr' : language.dir, romanLabel: language.romanLabel, roman, name,
     ...(nameRoman && { nameRoman }),
     ...(name === 'full' && { english: roman }), // a name's meaning is not translated
   };
