@@ -47,6 +47,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 |---|---|
 | FLORES-200 evaluation sentences, Meta | CC BY-SA 4.0 |
 | Tatoeba sentences and their English translations (`tests/fixtures/context-tatoeba.tsv` holds 119 of them), https://tatoeba.org contributors | CC BY 2.0 FR |
+| PG-OCR Urdu v1 and its shared line finder, copyright 2026 loay (Stage 3a comparison; the pages do not describe the training data) | Apache-2.0 |
+| PaddleOCR PP-OCRv5 Arabic reader and line finder, PaddlePaddle (Stage 3a comparison) | Apache-2.0 |
+| Tesseract Urdu and English data; tesseract.js and its core (Stage 3a comparison) | Apache-2.0 (repackaged data: MIT) |
+| Fonts Noto Nastaliq Urdu, Gulzar, Noto Naskh Arabic, Amiri, Scheherazade New (generated test images) | OFL 1.1 |
+| 10 background photos (generated test images), listed in `tools/ocr/photos.lock.json` | CC0 1.0 |
 
 ## Development tools, not shipped
 

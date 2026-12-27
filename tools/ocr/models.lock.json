@@ -1,0 +1,52 @@
+{
+  "note": "Files used in the Stage 3a comparison. They are kept in .cache/ocr/models, not in git.",
+  "files": [
+    {
+      "file": "pg/model_int8.onnx",
+      "from": "https://huggingface.co/loay/pg-ocr-urdu-v1",
+      "revision": "375e323777f24ea68a5d2b34d09d40b7fdcd8318",
+      "licence": "Apache-2.0",
+      "sha256": "1661340311c02b9c49023a8fdc3fc91d44112c8560c6b8c8317f26ad8f92ee14"
+    },
+    {
+      "file": "pg/vocab.json",
+      "from": "https://huggingface.co/loay/pg-ocr-urdu-v1",
+      "revision": "375e323777f24ea68a5d2b34d09d40b7fdcd8318",
+      "licence": "Apache-2.0",
+      "sha256": "1f159c0eec1bee93ce2569012ae0e8b993937a7ed5a9f02a9a5eef2c949be97f"
+    },
+    {
+      "file": "pgshared/det_dbnet_v2.onnx",
+      "from": "https://huggingface.co/loay/pg-ocr-shared-v1",
+      "revision": "c426844914311563b95d18ebf27262caaa5ffdb0",
+      "licence": "Apache-2.0",
+      "sha256": "feb49d29e5fd92412ea4c5d2515f3a9e6f088320bdc16df1a3df6366b34a9200"
+    },
+    {
+      "file": "paddle/rec.onnx",
+      "from": "https://huggingface.co/PaddlePaddle/arabic_PP-OCRv5_mobile_rec_onnx",
+      "revision": "14aaedcd75825982689ecf5cd64ab33ee083215a",
+      "licence": "Apache-2.0",
+      "sha256": "799113ebf267fbe742deb99eb36e8d42c9ddc5291ceacf92add41b4d52a59110"
+    },
+    {
+      "file": "paddle/det.onnx",
+      "from": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx",
+      "revision": "e6f4fa85f00e168c862bc462aebca69eef9b3d3d",
+      "licence": "Apache-2.0",
+      "sha256": "a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d"
+    },
+    {
+      "file": "tess/best-urd.traineddata",
+      "from": "https://github.com/tesseract-ocr/tessdata_best",
+      "licence": "Apache-2.0",
+      "sha256": "65af3f6e50a3c3df15d7b405aab5d467e53433207745c8f5be5b8ff1a58a67c8"
+    },
+    {
+      "file": "tess/fast-urd.traineddata",
+      "from": "https://github.com/tesseract-ocr/tessdata_fast",
+      "licence": "Apache-2.0",
+      "sha256": "62e8250ce2a994106e313a82e26a516a39e2cf159d0ce3c5b5008387fd0d555f"
+    }
+  ]
+}
