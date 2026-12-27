@@ -26,6 +26,12 @@ test('full names repeat as English; single name words are flagged', async ({ ext
   await expect(ext.page.locator('urdu-reader-popup')).toHaveCount(1); // the old card was replaced
 });
 
+test('a fixed expression shows its known meaning at once, without the translator', async ({ ext }) => {
+  await ext.page.goto(ext.url + '/');
+  await ext.use('#phrase');
+  await expect(texts(ext.page)).toHaveText(['كُن فَيا كُن', 'Kun faya kun', 'Be, and it is.']);
+});
+
 test('copy buttons copy the exact text', async ({ ext }) => {
   await ext.context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: ext.url });
   await ext.page.goto(ext.url + '/');

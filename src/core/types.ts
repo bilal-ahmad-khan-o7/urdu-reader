@@ -1,7 +1,7 @@
 // The contract every language must fulfil. Nothing in core/ may know about a specific language.
 
 /** Where a word's Roman spelling came from. */
-export type Source = 'fix' | 'context' | 'name' | 'list' | 'derived' | 'rules' | 'kept';
+export type Source = 'phrase' | 'fix' | 'context' | 'name' | 'list' | 'derived' | 'rules' | 'kept';
 
 export interface Token {
   text: string;
@@ -21,6 +21,8 @@ export interface RomanizeResult {
   name: NameKind;
   /** The name's spelling; set when `name` is not 'none'. */
   nameRoman?: string;
+  /** Set when the whole text is an expression with a fixed meaning, so no translation is needed. */
+  english?: string;
 }
 
 export interface LanguagePack {

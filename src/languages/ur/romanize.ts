@@ -3,12 +3,14 @@ import { applyContext, isContextWord, PERSON } from './context.ts';
 import { derive } from './derive.ts';
 import { letterRules } from './letters.ts';
 import { normalizeLetters, stripMarks, WORD } from './normalize.ts';
+import { createPhraseFinder, type Phrase } from './phrases.ts';
 
 export interface UrduData {
   words: Record<string, string>;
   names: Record<string, string>;
   /** Hand-written; overrides everything else. */
-  fixes: { words: Record<string, string>; phrases: Record<string, string>; names: Record<string, string> };
+  fixes: { words: Record<string, string>; names: Record<string, string> };
+  phrases: Phrase[];
 }
 
 const PUNCTUATION: Record<string, string> = { '۔': '.', '؟': '?', '؛': ';', '،': ',', '٪': '%', '٬': ',', '٫': '.', '٭': '*' };
@@ -19,9 +21,9 @@ const own = (o: Record<string, string>, k: string): string | undefined => (Objec
 
 interface Word { raw: string; key: string; start: number; end: number }
 
-export function createRomanizer({ words, names: listedNames, fixes }: UrduData) {
+export function createRomanizer({ words, names: listedNames, fixes, phrases }: UrduData) {
   const names = { ...listedNames, ...fixes.names };
-  const phraseList = Object.entries(fixes.phrases).map(([k, v]) => ({ keys: k.split(' '), roman: v }));
+  const phraseAt = createPhraseFinder(phrases);
   const lookup = (w: string) => own(fixes.words, w) ?? own(words, w);
   const isNameWord = (w: string | undefined) => w !== undefined && Object.hasOwn(names, w);
 
@@ -43,20 +45,23 @@ export function createRomanizer({ words, names: listedNames, fixes }: UrduData) 
     const found: Word[] = [...text.matchAll(WORD)].map((m) => ({ raw: m[0], key: stripMarks(m[0]), start: m.index, end: m.index + m[0].length }));
     const onlyUrdu = found.length > 0 && !/[\p{L}\p{N}]/u.test(text.replace(WORD, ''));
 
-    if (onlyUrdu && found.length > 1 && found.every((w) => isNameWord(w.key))) {
+    // Whole phrases come before everything else, or اللہ اکبر would be taken for a person's name.
+    if (onlyUrdu && !phraseAt(text, found, 0) && found.length > 1 && found.every((w) => isNameWord(w.key))) {
       const tokens: Token[] = found.map((w) => ({ text: w.raw, roman: names[w.key]!, source: 'name' }));
       const roman = render(text, found, tokens, true);
       return { roman, tokens, name: 'full', nameRoman: roman };
     }
 
     const tokens: Token[] = [];
+    const meanings: string[] = [];
     let person = false;
     for (let i = 0; i < found.length; i++) {
-      const phrase = phraseList.find((p) => p.keys.every((k, n) => found[i + n]?.key === k));
-      if (phrase) {
-        found[i]!.end = found[i + phrase.keys.length - 1]!.end;
-        found.splice(i + 1, phrase.keys.length - 1);
-        tokens.push({ text: text.slice(found[i]!.start, found[i]!.end), roman: phrase.roman, source: 'fix' });
+      const match = phraseAt(text, found, i);
+      if (match) {
+        found[i]!.end = found[i + match.length - 1]!.end;
+        found.splice(i + 1, match.length - 1);
+        tokens.push({ text: text.slice(found[i]!.start, found[i]!.end), roman: match.phrase.roman, source: 'phrase' });
+        meanings.push((i > 0 ? (/\n/.test(text.slice(found[i - 1]!.end, found[i]!.start)) ? '\n' : ' ') : '') + match.phrase.english);
         continue;
       }
       const w = found[i]!;
@@ -70,8 +75,10 @@ export function createRomanizer({ words, names: listedNames, fixes }: UrduData) 
       tokens.push({ text: w.raw, roman: spelled.roman + link, source: spelled.source });
       if (PERSON.has(w.key)) person = true;
     }
-    const single = onlyUrdu && found.length === 1 ? own(names, found[0]!.key) : undefined;
-    return { roman: render(text, found, tokens, false), tokens, name: single ? 'possible' : 'none', ...(single && { nameRoman: single }) };
+    // Nothing but fixed phrases: their meanings are known, so the translator is not needed.
+    const english = onlyUrdu && meanings.length === tokens.length ? meanings.join('') : undefined;
+    const single = onlyUrdu && !english && found.length === 1 ? own(names, found[0]!.key) : undefined;
+    return { roman: render(text, found, tokens, false), tokens, name: single ? 'possible' : 'none', ...(single && { nameRoman: single }), ...(english && { english }) };
   }
 
   return { romanize, spell };

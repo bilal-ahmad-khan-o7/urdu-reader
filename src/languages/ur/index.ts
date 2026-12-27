@@ -4,9 +4,10 @@ import names from './data/names.json' with { type: 'json' };
 import words from './data/words.json' with { type: 'json' };
 import { hasUrdu, normalizeLetters, WORD } from './normalize.ts';
 import { prepareForTranslation } from './prepare.ts';
+import phrases from './phrases.json' with { type: 'json' };
 import { createRomanizer, type UrduData } from './romanize.ts';
 
-const { romanize, spell } = createRomanizer({ words, names, fixes } as UrduData);
+const { romanize, spell } = createRomanizer({ words, names, fixes, phrases } as UrduData);
 export { spell };
 
 export const urdu: LanguagePack = {

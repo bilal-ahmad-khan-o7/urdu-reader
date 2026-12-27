@@ -22,6 +22,7 @@ const PRESENTATION = /[\uFB50-\uFDFF\uFE70-\uFEFE]+/g;
 /** Unifies letters and removes invisible characters, but keeps short-vowel marks. */
 export function normalizeLetters(text: string): string {
   return text
+    .replace(/\uFDFD/g, 'بسم الله الرحمن الرحيم') // the one-character form, which Unicode does not take apart
     .replace(PRESENTATION, (s) => s.normalize('NFKC'))
     .normalize('NFC')
     .replace(INVISIBLE, '')

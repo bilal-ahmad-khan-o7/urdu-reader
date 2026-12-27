@@ -55,7 +55,7 @@ const wordList = JSON.parse(readFileSync('src/languages/ur/data/words.json', 'ut
   };
   report.coverage = {};
   for (const [name, lines] of Object.entries(texts)) {
-    const by = { fix: 0, context: 0, list: 0, name: 0, derived: 0, rules: 0 }, rare = new Map(); let n = 0, inList = 0, nameLines = [];
+    const by = { phrase: 0, fix: 0, context: 0, list: 0, name: 0, derived: 0, rules: 0 }, rare = new Map(); let n = 0, inList = 0, nameLines = [];
     for (const line of lines) { const r = urdu.romanize(line); if (r.name === 'full') nameLines.push(line); for (const t of r.tokens) { n++; by[t.source]++; if (Object.hasOwn(wordList, normalize(t.text))) inList++; if (t.source === 'rules') rare.set(t.text, t.roman); } }
     report.coverage[name] = { words: n, foundInWordList: pct(inList, n), spelledBy: Object.fromEntries(Object.entries(by).map(([k, v]) => [k, pct(v, n)])), wronglyTreatedAsName: nameLines.length };
     if (VERBOSE) console.log(name, [...rare].slice(0, 60).map((x) => x.join('=')).join(' '), nameLines);
