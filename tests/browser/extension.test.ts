@@ -188,7 +188,7 @@ test('the toolbar menu shows the current shortcut and a way to change it', async
   await expect(ext.page.locator('#key')).toHaveText('Alt+U'); // what Chrome really assigned
   await expect(ext.page.locator('#area-key')).toHaveText('Alt+A');
   await expect(ext.page.getByRole('button').first()).toContainText('Select area'); // the main tool comes first
-  await ext.page.screenshot({ path: 'test-results/toolbar.png' });
+  await expect(() => ext.page.screenshot({ path: 'test-results/toolbar.png' })).toPass({ timeout: 8_000 }); // can fail in a browser that has only just started
   const opened = ext.context.waitForEvent('page');
   await ext.page.getByRole('button', { name: 'Change shortcuts' }).click();
   expect((await opened).url()).toBe('chrome://extensions/shortcuts');

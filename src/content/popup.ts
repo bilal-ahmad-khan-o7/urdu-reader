@@ -248,6 +248,7 @@ function read(job: Job): void {
   close();
   const id = crypto.randomUUID(), inWindow = job.inWindow === true, { width, height } = job.picture;
   const { host, root, card } = newCard('closed', 'Text from a picture', inWindow);
+  card.classList.add('picture');
   const send = (message: FromCard) => void chrome.runtime.sendMessage(message);
 
   const preview = el('div', { className: 'preview' }, job.picture);
@@ -326,7 +327,7 @@ function read(job: Job): void {
       redo.classList.add('main');
       below.replaceChildren(alert('The reader is not sure about most of this text. Compare it with the picture and correct it. Then press “Use this text”.'));
     } else if (view) {
-      below.replaceChildren(...(unsure ? [el('p', { className: 'note warn' }, 'Made from text with doubtful words, so parts can be wrong:')] : []), ...results(view, host, root));
+      below.replaceChildren(...(unsure && view.kind === 'result' ? [el('p', { className: 'note warn' }, 'Made from text with doubtful words, so parts can be wrong:')] : []), ...results(view, host, root));
     }
     body.replaceChildren(...(job.note ? [el('p', { className: 'note' }, job.note)] : []), ...editor(dir), ...skippedList(found));
   }

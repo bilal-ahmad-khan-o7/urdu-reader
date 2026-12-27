@@ -116,7 +116,9 @@ async function openWindow(content: ForWindow): Promise<void> {
 
 /** A picture of the visible part of the tab. Taken before anything else, because a caption in a video can be gone a moment later. */
 async function capture(tab: NonNullable<Tab>): Promise<string> {
-  const take = () => chrome.tabs.captureVisibleTab(tab.windowId, { format: 'png' }), first = await take();
+  const take = () => chrome.tabs.captureVisibleTab(tab.windowId, { format: 'png' });
+  // Right after the browser starts, or when asked twice in a moment, Chrome can refuse. Then once more.
+  const first = await take().catch(() => new Promise((done) => setTimeout(done, 400)).then(take));
   // Only if our own card was in the way: once more without it.
   const cleared = await inPage(tab.id!, clearScreen, []).catch(() => false);
   return cleared ? take().catch(() => first) : first;

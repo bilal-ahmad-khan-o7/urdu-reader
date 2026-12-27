@@ -6,6 +6,7 @@
   padding: 14px 16px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 12px;
   box-shadow: 0 10px 32px rgb(0 0 0 / 0.22); font: 15px/1.5 system-ui, sans-serif; text-align: left; outline: none;
 }
+.card.picture { max-height: min(88vh, 780px); }
 .card.window { width: auto; max-height: none; min-height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
 @media (prefers-color-scheme: dark) {
   .card { --bg: #1d232b; --fg: #eef1f5; --muted: #a3afbd; --line: #38424e; --accent: #62d0b5; }

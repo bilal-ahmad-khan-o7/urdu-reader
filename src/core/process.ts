@@ -21,7 +21,7 @@ export function processText(raw: string, place: 'selection' | 'text' = 'selectio
   if (!text) return { kind: 'error', message: place === 'text' ? 'The box is empty. Type or paste the Urdu text, then press Redo.' : 'No text is selected. Select some Urdu text and try again.' };
   if (text.length > MAX_CHARS) return { kind: 'error', message: `That ${place} is too long (${text.length.toLocaleString('en')} characters). Select up to ${MAX_CHARS.toLocaleString('en')}.` };
   const language = detectLanguage(text);
-  if (!language) return { kind: 'error', message: `No Urdu text was found in the ${place}.` };
+  if (!language) return { kind: 'error', message: place === 'text' ? 'There is no Urdu in this text.' : 'No Urdu text was found in the selection.' };
   const { roman, parts, name, nameRoman, english } = language.romanize(text);
   return {
     kind: 'result', id: crypto.randomUUID(), original: text, dir: directionOf(text), romanLabel: language.romanLabel, roman, romanParts: parts, name,

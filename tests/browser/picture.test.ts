@@ -1,5 +1,5 @@
 // Pictures in the real extension, with the real bundled reader and the network blocked.
-import { areaOpen, drag, englishDone, expect, imageMenu, look, openArea, press, readDone, test } from './fixture.ts';
+import { areaOpen, drag, englishDone, expect, imageMenu, look, lookInWindow, openArea, press, readDone, shortcut, test } from './fixture.ts';
 
 test.describe.configure({ mode: 'default' }); // in one browser, so the models are loaded once
 test.setTimeout(90_000);
@@ -18,6 +18,11 @@ test('Select area: from a drawn box to Roman Urdu and English, offline', async (
     await expect(areaOpen(ext.page)).toHaveCount(0);
     const first = (await look(ext.worker))!;
     expect(first.busy).toBe(true);
+    // First use: the card says that the reader is loading, with a progress bar.
+    const notes = new Set<string>(), bars = new Set<number>();
+    for (let s = first; s.busy; s = (await look(ext.worker))!) { notes.add(/Loading the text reader|Reading the picture/.exec(s.all)?.[0] ?? ''); if (s.progress !== null) bars.add(s.progress); }
+    expect([...notes]).toContain('Loading the text reader');
+    expect(bars.size).toBeGreaterThan(1);
     const read = await readDone(ext.worker);
     expect(read.text).toBe('یہ ایک بہت اچھی کتاب ہے۔');
     expect(read.roman).toBe('Ye ek bahut achi kitaab hai.');
@@ -173,4 +178,22 @@ test('works under a strict security policy and inside a page dialog', async ({ e
   expect((await readDone(ext.worker)).text).toBe('یہ ایک کتاب ہے۔');
   await press(ext.page, ext.worker, 'Close');
   await expect.poll(() => look(ext.worker)).toBeNull();
+});
+
+test('a page that Chrome protects: the frozen picture opens in our own window', async ({ ext }) => {
+  await ext.page.goto('chrome://version');
+  await ext.grant();
+  const opened = ext.context.waitForEvent('page', (p) => p.url().endsWith('result.html'));
+  await shortcut(ext.worker);
+  const window = await opened;
+  await expect(areaOpen(window)).toHaveCount(1);
+  await window.waitForTimeout(200);
+  await window.screenshot({ path: 'test-results/window-area.png' });
+  await drag(window, 20, 20, 400, 120);
+  await expect.poll(async () => (await lookInWindow(window))?.busy, { timeout: 30_000 }).toBe(false);
+  const seen = (await lookInWindow(window))!;
+  await window.screenshot({ path: 'test-results/window-card.png' });
+  expect(seen.preview[0]).toBeGreaterThan(100);
+  expect(seen.all).toMatch(/Text in the picture|No readable text was found/);
+  await window.keyboard.press('Escape');
 });

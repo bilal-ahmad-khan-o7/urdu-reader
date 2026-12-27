@@ -4,6 +4,8 @@
 
 OCR means reading text from an image. Three readers were compared: Tesseract, PaddleOCR (PP-OCRv5) and PG-OCR, each with and without cleanup (making the text dark on a light background before reading).
 
+**Added in stage 4:** this report scored only the Urdu letters, so it missed that the reader's words came out in the wrong order in lines that are mostly English. That is fixed; see the [stage 4 report](stage4-report.md).
+
 ## How to read the tables
 
 Each cell shows **wrong letters % / wrong words % (images read with no wrong letter)**. Lower is better. It can pass 100% when a reader adds text that is not there.
