@@ -1,6 +1,6 @@
 # Both models side by side
 
-Nothing was picked by hand: all 40 quotes are listed, and every 15th everyday sentence. "Reference" is one possible translation, not the only right one.
+opus was removed after this comparison. Nothing was picked by hand: all 40 quotes are listed, and every 15th everyday sentence. "Reference" is one possible translation, not the only right one.
 
 ## Quotes and captions (Urdu and reference written by Claude, an AI)
 

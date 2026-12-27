@@ -33,11 +33,6 @@ None of the items below blocks free public distribution.
 - Source: https://github.com/huggingface/tokenizers.js
 - Licence: Apache-2.0, included as `LICENSE-APACHE-2.0.txt`. Not modified.
 
-### opus-mt-ur-en (only in the alternative build, `dist-opus/`)
-- Source: https://huggingface.co/Helsinki-NLP/opus-mt-ur-en, revision 1425fec421641ff8b064596e77d42a2450d684c2, Language Technology Research Group, University of Helsinki
-- Licence: Apache-2.0
-- Changes made: converted to 8-bit ONNX (`tools/convert-opus.py`).
-
 ### MIT licence text
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
@@ -62,6 +57,5 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 | Vitest | MIT |
 | Playwright | Apache-2.0 |
 | @types/chrome | MIT |
-| PyTorch (model conversion) | BSD-3-Clause |
-| Transformers, Optimum (model conversion) | Apache-2.0 |
-| ONNX, SentencePiece, sacreBLEU (conversion and scoring) | Apache-2.0 |
+| ONNX, sacreBLEU (model preparation and scoring) | Apache-2.0 |
+| NumPy (model preparation) | BSD-3-Clause |

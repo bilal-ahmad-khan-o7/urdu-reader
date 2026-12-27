@@ -1,6 +1,6 @@
 // Refuses to pass a dist/ folder that breaks the project's rules.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-const DIST = process.argv[2] ?? 'dist';
+const DIST = 'dist';
 const ALLOWED = ['activeTab', 'scripting', 'contextMenus', 'offscreen', 'storage'];
 const files = readdirSync(DIST, { recursive: true }).map(String).filter((f) => statSync(`${DIST}/${f}`).isFile());
 const problems = [];
@@ -18,7 +18,7 @@ for (const f of files) {
   if (/\beval\(|new Function\(|importScripts\(|\.innerHTML|insertAdjacentHTML|document\.write/.test(text)) problems.push(`${f}: unsafe code pattern`);
 }
 const notices = readFileSync(`${DIST}/THIRD_PARTY_NOTICES.md`, 'utf8');
-for (const name of ['Dakshina', 'CC BY-SA 4.0', 'Wikidata', 'ONNX Runtime', 'tokenizers', DIST === 'dist' ? 'IndicTrans2' : 'opus-mt']) if (!notices.includes(name)) problems.push(`notices do not mention ${name}`);
+for (const name of ['Dakshina', 'CC BY-SA 4.0', 'Wikidata', 'ONNX Runtime', 'tokenizers', 'IndicTrans2']) if (!notices.includes(name)) problems.push(`notices do not mention ${name}`);
 const size = files.reduce((s, f) => s + statSync(`${DIST}/${f}`).size, 0);
 console.log(`${files.length} files, ${(size / 1e6).toFixed(2)} MB`);
 if (problems.length) { console.error('PROBLEMS:\n- ' + problems.join('\n- ')); process.exit(1); }

@@ -3,11 +3,9 @@ import type { EnglishState, EnglishUpdate, TranslateRequest } from '../core/mess
 import { detectLanguage } from '../core/registry.ts';
 import { translateText } from '../core/translate.ts';
 import { loadIndicTrans } from '../translate/indictrans.ts';
-import { loadMarian } from '../translate/marian.ts';
 import { setupRuntime } from '../translate/runtime.ts';
 import type { Translator } from '../translate/types.ts';
 
-declare const MODEL: 'indictrans2' | 'opus'; // filled in by tools/build.mjs
 const IDLE_MS = 5 * 60_000; // free the memory when unused for this long
 
 setupRuntime(chrome.runtime.getURL('/'));
@@ -22,7 +20,7 @@ const loaded = new Map<string, Promise<Translator>>();
 function model(tag: string): Promise<Translator> {
   let m = loaded.get(tag);
   if (!m) {
-    m = MODEL === 'opus' ? loadMarian(read) : loadIndicTrans(read, tag);
+    m = loadIndicTrans(read, tag);
     loaded.set(tag, m);
     m.catch(() => loaded.delete(tag)); // so that the next request tries again
   }

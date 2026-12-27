@@ -5,7 +5,6 @@ private/
 
 node_modules/
 dist/
-dist-opus/
 .cache/
 test-results/
 playwright-report/

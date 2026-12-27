@@ -1,6 +1,5 @@
 // Loads the real, unmodified build. Page access comes from a genuine toolbar click,
 // so these tests fail if the extension needs more permission than it declares.
-// DIST=dist-opus tests the build with the alternative translator.
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import path from 'node:path';
@@ -27,7 +26,7 @@ export interface Ext {
 interface Shared { context: BrowserContext; worker: Worker; id: string; url: string }
 
 export const test = base.extend<{ ext: Ext }, { shared: Shared; build: string; translator: 'real' | 'silent' }>({
-  build: [process.env.DIST ?? 'dist', { option: true, scope: 'worker' }],
+  build: ['dist', { option: true, scope: 'worker' }],
   // 'silent' never starts the model, so that popup tests stay quick and light.
   translator: ['real', { option: true, scope: 'worker' }],
   // One browser per test worker; every test gets its own tab, and access is granted per tab.

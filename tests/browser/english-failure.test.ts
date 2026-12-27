@@ -6,7 +6,7 @@ const broken = '.cache/dist-broken';
 test.use({ build: broken });
 test.setTimeout(90_000);
 test.beforeAll(() => {
-  const from = process.env.DIST ?? 'dist';
+  const from = 'dist';
   rmSync(broken, { recursive: true, force: true });
   mkdirSync(`${broken}/model`, { recursive: true });
   for (const f of readdirSync(from)) if (f !== 'model') cpSync(`${from}/${f}`, `${broken}/${f}`);

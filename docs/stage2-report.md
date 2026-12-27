@@ -1,6 +1,6 @@
 # Stage 2 report: English
 
-**Result: IndicTrans2 is far better than opus, not slightly.** It is the default. opus can still be built (`npm run build -- --model=opus`) until a decision is made.
+**Result: IndicTrans2 is far better than opus, not slightly.** It is the translator in the extension. opus was removed from the project after this comparison; its results are kept here.
 
 ## Quality
 

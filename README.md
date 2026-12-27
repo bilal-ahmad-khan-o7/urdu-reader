@@ -17,6 +17,6 @@ The test browser (about 690 MB) is kept on this drive. In PowerShell, run `$env:
 
 To add a language, create `src/languages/<code>/` with a `LanguagePack` (see `src/core/types.ts`) and add it to `src/core/registry.ts`.
 
-`npm run build -- --model=opus` builds the alternative translator into `dist-opus/` (after `npm run models -- opus`). The comparison is in the [stage 2 report](docs/stage2-report.md).
+How the translation model was chosen is in the [stage 2 report](docs/stage2-report.md).
 
 See [known limits](docs/known-limits.md) and the [third-party notices](THIRD_PARTY_NOTICES.md).
