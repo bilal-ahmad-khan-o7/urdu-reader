@@ -15,6 +15,7 @@ const LIST: Record<string, string> = {
   علم: 'ilm alam', // knowledge / flag
   مہر: 'meher mohar', // a name, kindness / stamp
   کن: 'kin kun', // which ones / "be"
+  بن: 'bin ban', // son of, without / become
   سر: 'sar sir sur', // head / sir / melody
   پل: 'pul pal', // bridge / moment
   سو: 'sau so', // hundred / so

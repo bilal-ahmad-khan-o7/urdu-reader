@@ -19,4 +19,6 @@ To add a language, create `src/languages/<code>/` with a `LanguagePack` (see `sr
 
 How the translation model was chosen is in the [stage 2 report](docs/stage2-report.md).
 
+The [300 most common words](docs/common-words.md) and the [fixed expressions](docs/phrases.md) are listed for review.
+
 See [known limits](docs/known-limits.md) and the [third-party notices](THIRD_PARTY_NOTICES.md).
