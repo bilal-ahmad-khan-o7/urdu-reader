@@ -1,0 +1,5 @@
+{
+  "vocab.json": { "url": "https://huggingface.co/loay/pg-ocr-urdu-v1/resolve/375e323777f24ea68a5d2b34d09d40b7fdcd8318/vocab.json", "sha256": "1f159c0eec1bee93ce2569012ae0e8b993937a7ed5a9f02a9a5eef2c949be97f" },
+  "reader.onnx": { "url": "https://huggingface.co/loay/pg-ocr-urdu-v1/resolve/375e323777f24ea68a5d2b34d09d40b7fdcd8318/model_int8.onnx", "sha256": "1661340311c02b9c49023a8fdc3fc91d44112c8560c6b8c8317f26ad8f92ee14" },
+  "finder.onnx": { "url": "https://huggingface.co/loay/pg-ocr-shared-v1/resolve/c426844914311563b95d18ebf27262caaa5ffdb0/det_dbnet_v2.onnx", "sha256": "feb49d29e5fd92412ea4c5d2515f3a9e6f088320bdc16df1a3df6366b34a9200" }
+}

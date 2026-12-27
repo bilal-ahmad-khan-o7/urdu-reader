@@ -1,6 +1,6 @@
 # Third-party notices
 
-None of the items below blocks free public distribution.
+The licences below all allow free public distribution. One question is still open: the pages of PG-OCR, the text reader, do not say what it was trained on.
 
 ## Shipped inside the extension
 
@@ -25,6 +25,11 @@ None of the items below blocks free public distribution.
 - Its authors list the training data as CC0 and CC BY 4.0. They also say they do not own the web text that data was collected from, as is usual for such models.
 - The original page on Hugging Face asks visitors to log in before downloading. The licence stated there is still MIT.
 
+### PG-OCR Urdu v1 and its shared line finder (text in images)
+- Source: https://huggingface.co/loay/pg-ocr-urdu-v1, revision 375e323777f24ea68a5d2b34d09d40b7fdcd8318, and https://huggingface.co/loay/pg-ocr-shared-v1, revision c426844914311563b95d18ebf27262caaa5ffdb0
+- Licence: Apache-2.0, copyright 2026 loay, included as `LICENSE-APACHE-2.0.txt`. The files are not modified; `model_int8.onnx` and `det_dbnet_v2.onnx` were renamed to `reader.onnx` and `finder.onnx`.
+- Their pages do not describe the training data. This must be settled before publishing.
+
 ### ONNX Runtime Web
 - Source: https://github.com/microsoft/onnxruntime
 - Licence: MIT, copyright (c) Microsoft Corporation (text below). Its own third-party notices: https://github.com/microsoft/onnxruntime/blob/main/ThirdPartyNotices.txt
@@ -47,7 +52,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 |---|---|
 | FLORES-200 evaluation sentences, Meta | CC BY-SA 4.0 |
 | Tatoeba sentences and their English translations (`tests/fixtures/context-tatoeba.tsv` holds 119 of them), https://tatoeba.org contributors | CC BY 2.0 FR |
-| PG-OCR Urdu v1 and its shared line finder, copyright 2026 loay (Stage 3a comparison; the pages do not describe the training data) | Apache-2.0 |
 | PaddleOCR PP-OCRv5 Arabic reader and line finder, PaddlePaddle (Stage 3a comparison) | Apache-2.0 |
 | Tesseract Urdu and English data; tesseract.js and its core (Stage 3a comparison) | Apache-2.0 (repackaged data: MIT) |
 | Fonts Noto Nastaliq Urdu, Gulzar, Noto Naskh Arabic, Amiri, Scheherazade New (generated test images) | OFL 1.1 |

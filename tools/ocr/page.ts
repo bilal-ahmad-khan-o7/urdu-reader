@@ -1,6 +1,7 @@
 // Stage 3a: runs three text readers in a real browser page. Not part of the extension.
 import { createWorker, OEM, PSM, type Worker } from 'tesseract.js';
 import { ort, setupRuntime } from '../../src/translate/runtime.ts';
+import { loadIndicTrans } from '../../src/translate/indictrans.ts';
 import { cleanLine, type Clean } from './clean.ts';
 
 type Box = [number, number, number, number];
@@ -146,6 +147,11 @@ async function best(o: Options, img: OffscreenCanvas, read: (c: OffscreenCanvas)
 
 Object.assign(globalThis, {
   toReadingOrder,
+  /** Loads the extension's translator next to the reader, to see what both need together. */
+  async translator(text: string) {
+    const t = await loadIndicTrans(async (f) => new Uint8Array(await (await fetch(`/model/${f}`)).arrayBuffer()), 'urd_Arab');
+    return t.translate(text);
+  },
   async run(items: { url: string; box?: Box; lines?: Box[] }[], o: Options) {
     const out: { raw: string[]; text: string[]; boxes: Box[]; found: Box[]; ms: number }[] = [];
     for (const { url, box, lines } of items) {

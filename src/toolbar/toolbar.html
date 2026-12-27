@@ -3,10 +3,11 @@
 <head><meta charset="utf-8"><title>Urdu to Roman Urdu</title><link rel="stylesheet" href="page.css"></head>
 <body class="toolbar">
   <h1>Urdu to Roman Urdu and English</h1>
-  <p>Select Urdu text on a page, then:</p>
-  <button id="run" type="button">Show selected text</button>
-  <p class="shortcut"><span>Shortcut: <kbd id="key"></kbd></span> <button id="change" type="button" class="link">Change</button></p>
-  <p class="hint">You can also right-click the selection.</p>
+  <button id="area" type="button" class="main">Select area <kbd id="area-key"></kbd></button>
+  <p>For text in images and videos. The page is frozen, then you drag a box around the text.</p>
+  <button id="run" type="button">Show selected text <kbd id="key"></kbd></button>
+  <p>Select Urdu text on the page first.</p>
+  <p class="hint">You can also right-click an image or selected text. <button id="change" type="button" class="link">Change shortcuts</button></p>
   <script type="module" src="toolbar.js"></script>
 </body>
 </html>

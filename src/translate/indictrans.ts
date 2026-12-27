@@ -10,14 +10,17 @@ const MAX_INPUT = 250; // the model was trained on at most 256 pieces
 type Tensors = Record<string, ort.Tensor>;
 
 /** `sourceTag` is the model's own name for the language, such as "urd_Arab". */
-export async function loadIndicTrans(read: ReadFile, sourceTag: string): Promise<Translator> {
+export async function loadIndicTrans(read: ReadFile, sourceTag: string, progress: (done: number) => void = () => {}): Promise<Translator> {
   const json = async (name: string) => JSON.parse(new TextDecoder().decode(await read(name)));
   const tokenizer = new Tokenizer(await json('source.json'), {});
   const { sourceRows, pieces } = (await json('target.json')) as { sourceRows: number; pieces: string[] };
+  progress(0.15);
   // One after the other, so that only one file's temporary copy is in memory at a time.
   const encoder = await ort.InferenceSession.create(await read('encoder.onnx'));
+  progress(0.5);
   const bridge = await ort.InferenceSession.create(await read('bridge.onnx'));
   const decoder = await ort.InferenceSession.create(await read('decoder.onnx'));
+  progress(1);
   const ints = (values: number[]) => new ort.Tensor('int64', BigInt64Array.from(values, BigInt), [1, values.length]);
   const asPast = (name: string) => name.replace('present', 'past_key_values');
 
