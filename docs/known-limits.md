@@ -1,0 +1,23 @@
+# Known limits
+
+## Words that depend on context
+
+| Word | Readings | What the extension does | Still wrong when |
+|---|---|---|---|
+| اس, اسے | is / us, ise / usay | "us" before نے, or when a person was mentioned earlier. In short text, "us" before کا, کی, کو and similar words. Otherwise "is". | A short text is about a thing: "اس کا سائز" gives "us ka size". A written zer or pesh always decides. |
+| ان | in / un | "un", except before a few words such as دنوں | "in" is meant without such a word |
+| کیا | kya / kiya | Uses neighbours, نے and the question mark | "تم کیا کرتے ہو؟" gives "kiya" |
+| میں | main / mein | "main" at the start of a clause or after words like کہ | "I" comes later in the clause |
+| کل | kal / kul | "kul" before words like آبادی and تعداد | Other uses of "total" |
+| ملک | mulk / malik | "malik" next to a name | The surname stands alone |
+| دور | daur / door | "door" near verbs of moving or keeping away | Less common phrases |
+
+Not handled, so the most common spelling is always used: عالم (aalim / aalam), بنا (bana / bina), علم (ilm / alam), مہر (mehr / mohar), and "و" between words (always "wa", never the poetic "o").
+
+## Other limits
+
+- Words missing from the list are spelled by letter rules. Urdu does not write short vowels, so roughly half of these guesses differ from how people write them. Foreign names and English loanwords suffer most (پرنٹرز, کیٹالن).
+- Names inside a sentence are not capitalized.
+- A full name is recognised only if every word is among about 1,000 listed names.
+- With the keyboard shortcut, text in an embedded frame from another website cannot be read. Right-clicking the selection works.
+- Add corrections to `src/languages/ur/fixes.json`. They override everything else.

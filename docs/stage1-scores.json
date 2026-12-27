@@ -1,0 +1,120 @@
+{
+  "unseenWords": {
+    "words": 1604,
+    "full": {
+      "matchesAWriter": "55.4%",
+      "letterErrors": "11.3%"
+    },
+    "letterRulesAlone": {
+      "matchesAWriter": "55.7%",
+      "letterErrors": "11.5%"
+    },
+    "spelledBy": {
+      "rules": 1296,
+      "derived": 287,
+      "name": 21
+    }
+  },
+  "sentences": {
+    "words": 21030,
+    "sameAsThisWriter": "70.3%",
+    "spelledLikeSomeWriter": "95.3%",
+    "contextWords": {
+      "اس": {
+        "seen": 336,
+        "withRules": "69.6%",
+        "withoutRules": "78.6%"
+      },
+      "اسے": {
+        "seen": 45,
+        "withRules": "55.6%",
+        "withoutRules": "51.1%"
+      },
+      "ان": {
+        "seen": 149,
+        "withRules": "73.2%",
+        "withoutRules": "72.5%"
+      },
+      "کیا": {
+        "seen": 109,
+        "withRules": "97.2%",
+        "withoutRules": "97.2%"
+      },
+      "دور": {
+        "seen": 20,
+        "withRules": "100.0%",
+        "withoutRules": "90.0%"
+      },
+      "ملک": {
+        "seen": 15,
+        "withRules": "80.0%",
+        "withoutRules": "80.0%"
+      },
+      "کل": {
+        "seen": 8,
+        "withRules": "62.5%",
+        "withoutRules": "50.0%"
+      }
+    }
+  },
+  "coverage": {
+    "FLORES-200 (news, travel, encyclopedia)": {
+      "words": 27378,
+      "foundInWordList": "94.5%",
+      "spelledBy": {
+        "fix": "15.3%",
+        "context": "5.5%",
+        "list": "73.8%",
+        "name": "0.0%",
+        "derived": "0.7%",
+        "rules": "4.7%"
+      },
+      "wronglyTreatedAsName": 0
+    },
+    "Tatoeba (everyday sentences)": {
+      "words": 10626,
+      "foundInWordList": "96.4%",
+      "spelledBy": {
+        "fix": "19.6%",
+        "context": "8.0%",
+        "list": "68.8%",
+        "name": "0.0%",
+        "derived": "0.4%",
+        "rules": "3.2%"
+      },
+      "wronglyTreatedAsName": 0
+    }
+  },
+  "everydayContext": {
+    "اس / اسے": {
+      "seen": 42,
+      "withRules": 34,
+      "alwaysUsualForm": 17,
+      "mistakes": [
+        "میں اس پر دوبارہ نظر ثانی کرو گا۔ (us, should be is)",
+        "اس کا سائز انڈے جتنا ہے۔ (us, should be is)",
+        "اسے بار بار پڑھو۔ (us, should be is)",
+        "اس وقت دفتر میں کوئی نہیں ہے۔ (us, should be is)",
+        "اس سے فرق نہیں پڑتا کہ کس نے کہاں ہے، بات ہی غلط ہے۔ (us, should be is)",
+        "میں اس کو ثابت کر سکتا ہوں۔ (us, should be is)",
+        "اس کا آدھا حصّہ تیرا ہے۔ (us, should be is)",
+        "ٹوم نے دراصل سنجیدگی سے اس پر سوچا ہے۔ (us, should be is)"
+      ]
+    },
+    "میں": {
+      "seen": 42,
+      "withRules": 42,
+      "alwaysUsualForm": 19,
+      "mistakes": []
+    },
+    "کیا": {
+      "seen": 42,
+      "withRules": 40,
+      "alwaysUsualForm": 5,
+      "mistakes": [
+        "تمہاری لڑائی کی وجہ کیا تھی۔ (kiya, should be kya)",
+        "تم کیا کرتے ہو ؟ (kiya, should be kya)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Personal test images: must never enter git history
+test-images/
+# Text read from those images
+private/
+
+node_modules/
+dist/
+.cache/
+test-results/
+playwright-report/
+*.zip
+*.log

@@ -1,0 +1,10 @@
+{
+  "dakshina.README.md": "c1a017e640c639b3938912c359683d4f3e9c93ddc0cf367d142cf1a1add91335",
+  "flores200.tar.gz": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+  "lexicon.dev.tsv": "5ad67a8f4a2bdecd69c50cdd522880c6b4f5da2e35f5f29930b699bae7eb1f71",
+  "lexicon.test.tsv": "c57a804a5f7bf0e51486c0a8258ec41ed62ebc4612aed741e0f3bff47d703fd8",
+  "lexicon.train.tsv": "41f4f4109e60813f578a70a75b19189acb907e800a862401b7205f6f4a51e7f2",
+  "sentences.aligned.tsv": "c5c20adff3ddfce6b1fccecace89c74e5ae1fd81ba1c8224d3142bb4b1dc356f",
+  "sentences.dev.native.txt": "7627893cbd68d8a727cbad7ece87c539cd314366f2247022913cabada03b8227",
+  "sentences.test.native.txt": "34eff401f88303cd1090b59d983ac320552839af09f624d437dc691042365b65"
+}

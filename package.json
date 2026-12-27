@@ -1,0 +1,22 @@
+{
+  "name": "urdu-roman-english-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "node tools/build.mjs && playwright test",
+    "check:package": "node tools/check-package.mjs",
+    "data": "node tools/fetch-data.mjs && node tools/build-lexicon.mjs",
+    "evaluate": "node tools/evaluate.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
