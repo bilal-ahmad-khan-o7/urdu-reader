@@ -1,4 +1,5 @@
 // The result card. Runs in the page's isolated world, or in our own result window.
+import type { EnglishState } from '../core/messages.ts';
 import type { View } from '../core/process.ts';
 import css from './popup.css';
 
@@ -58,12 +59,39 @@ function place(host: HTMLElement, near: DOMRect | undefined): void {
   host.style.setProperty('top', `${clamp(top, vh - h)}px`, 'important');
 }
 
+/** The English section, which fills in later. */
+function englishSection(root: ShadowRoot): { node: HTMLElement; set(state: EnglishState): void } {
+  const node = el('section', { className: 'english' });
+  const set = (state: EnglishState) => {
+    const text = state.status === 'failed' ? undefined : state.text;
+    const parts = text !== undefined ? [...section('English', text, root, 'ltr', 'en').childNodes] : [el('h2', {}, 'English')];
+    if (state.status === 'working') {
+      parts.push(el('p', { className: 'note working' }, state.note));
+      if (text !== undefined) (parts[0] as HTMLElement).querySelector('.copy')?.remove(); // not finished yet
+    }
+    if (state.status === 'failed') parts.push(el('p', { className: 'note failed' }, state.message));
+    node.replaceChildren(...parts);
+    node.ariaBusy = String(state.status === 'working');
+  };
+  node.setAttribute('aria-live', 'polite');
+  return { node, set };
+}
+
 let close: (() => void) | undefined;
+let current: { id: string; host: HTMLElement; set(state: EnglishState): void } | undefined;
+
+/** Updates the open card. False means it was closed or replaced, so nobody is waiting any more. */
+function english(id: string, state: EnglishState): boolean {
+  if (current?.id !== id || !current.host.isConnected) return false;
+  current.set(state);
+  return true;
+}
 
 function show(view: View, inWindow = false): boolean {
   const near = inWindow ? undefined : selectionRect();
   close?.();
   document.querySelector(TAG)?.remove();
+  current = undefined;
 
   const host = document.createElement(TAG);
   const root = host.attachShadow({ mode: 'open' });
@@ -86,7 +114,12 @@ function show(view: View, inWindow = false): boolean {
     card.append(section('Original', view.original, root, view.dir, 'ur'), section(view.romanLabel, view.roman, root, 'ltr', 'ur-Latn'));
     if (view.name === 'possible') card.append(el('p', { className: 'note' }, `This can also be a name: ${view.nameRoman}`));
     if (view.english !== undefined) card.append(section('English', view.english, root, 'ltr', 'en'));
-    else card.append(el('section', {}, el('h2', {}, 'English'), el('p', { className: 'note' }, 'English translation is not in this version yet.')));
+    else {
+      const { node, set } = englishSection(root);
+      set({ status: 'working', note: 'Starting the translator…' });
+      card.append(node);
+      current = { id: view.id, host, set };
+    }
   }
   root.append(card);
   // While a page dialog is open, the browser blocks clicks on everything outside it, so join it.
@@ -118,5 +151,5 @@ function show(view: View, inWindow = false): boolean {
 }
 
 // Injected again on every use; keep the first copy so an open card can still be closed.
-const scope = globalThis as { __urduReader?: { show: typeof show } };
-scope.__urduReader ??= { show };
+const scope = globalThis as { __urduReader?: { show: typeof show; english: typeof english } };
+scope.__urduReader ??= { show, english };

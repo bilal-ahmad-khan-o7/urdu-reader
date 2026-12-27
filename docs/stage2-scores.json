@@ -1,0 +1,50 @@
+{
+ "news/it2-original": [
+  34.9,
+  61.4
+ ],
+ "news/it2slim": [
+  34.9,
+  61.4
+ ],
+ "news/opus": [
+  8.6,
+  34.4
+ ],
+ "news/original-opus-beam1": [
+  9.8,
+  34.1
+ ],
+ "news/original-opus-beam6": [
+  9.8,
+  34.5
+ ],
+ "everyday/it2-original": [
+  44.1,
+  62.0
+ ],
+ "everyday/it2slim": [
+  44.1,
+  62.0
+ ],
+ "everyday/opus": [
+  17.5,
+  38.8
+ ],
+ "everyday/original-opus-beam1": [
+  21.3,
+  41.0
+ ],
+ "everyday/original-opus-beam6": [
+  21.6,
+  41.7
+ ],
+ "quotes/it2slim": [
+  43.7,
+  65.8
+ ],
+ "quotes/opus": [
+  13.0,
+  37.5
+ ]
+}

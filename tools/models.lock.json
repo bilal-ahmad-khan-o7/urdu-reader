@@ -1,0 +1,9 @@
+{
+  "indictrans2/decoder_model.onnx": "845cdbaf0ee97d3c8ddff249a2e2d6e475d7ae1781157fcc6d0d651405bb8dd6",
+  "indictrans2/decoder_shared.onnx.data": "abe939ce4d60bcbb9744790640188686c8af084083eb50d63bdbb7266a325d9a",
+  "indictrans2/decoder_with_past_model.onnx": "bcc818db56bc681fab2d50ca31b99dbcb5f82abbce4dccc92946edf5906fa86e",
+  "indictrans2/encoder_model.onnx": "79dd1c3d9f90f8bbd48effcc2d150616ac3a97525c8081481f14cd5095567ca6",
+  "indictrans2/encoder_model.onnx.data": "6c402df00dfc45a69607e0231e1e5fd884508b19ca664836c94dd61bfa1ba137",
+  "indictrans2/tokenizer_src.json": "d15ba1265a61b3b66122aab74e888442093a2c711f51b0f9896108661e1d346c",
+  "indictrans2/tokenizer_tgt.json": "053e948b03403ad9adc43a08e7e5c5d83854fffeddf1aae85e3ca82258698575"
+}

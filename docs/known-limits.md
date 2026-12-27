@@ -14,6 +14,15 @@
 
 Not handled, so the most common spelling is always used: عالم (aalim / aalam), بنا (bana / bina), علم (ilm / alam), مہر (mehr / mohar), and "و" between words (always "wa", never the poetic "o").
 
+## English
+
+- Idioms and poetry are often translated too literally.
+- A single Urdu word inside English is translated without its context: مذاق becomes "funny" where "joke" is meant.
+- Urdu often does not say whether a person is he or she. The model guesses.
+- If a sentence that is mostly Urdu loses one of its English words in translation, only its Urdu parts are translated, and the word order can be unnatural.
+- Sentences over 60 words are cut into parts.
+- The translator uses about 0.7 GB of memory, and about 1 GB while loading. It closes after 5 idle minutes.
+
 ## Other limits
 
 - Words missing from the list are spelled by letter rules. Urdu does not write short vowels, so roughly half of these guesses differ from how people write them. Foreign names and English loanwords suffer most (پرنٹرز, کیٹالن).

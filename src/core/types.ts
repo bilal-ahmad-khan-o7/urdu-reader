@@ -31,4 +31,18 @@ export interface LanguagePack {
   /** True if the text has at least one word in this language's script. */
   detects(text: string): boolean;
   romanize(text: string): RomanizeResult;
+  translation: TranslationSettings;
+}
+
+export interface TranslationSettings {
+  /** The translation model's own name for the language. */
+  tag: string;
+  /** One word (global). */
+  word: RegExp;
+  /** The end of a sentence, including closing quotes (global). */
+  sentenceEnd: RegExp;
+  /** Makes letters uniform without changing the meaning or layout. */
+  clean(text: string): string;
+  /** The exact form the model was trained on. */
+  prepare(text: string): string;
 }

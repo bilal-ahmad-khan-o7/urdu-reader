@@ -6,7 +6,7 @@ export const MAX_CHARS = 20_000;
 /** Everything the popup needs to draw itself. Plain data only, and no nulls: Chrome drops them on the way into the page. */
 export type View =
   | { kind: 'error'; message: string }
-  | { kind: 'result'; original: string; dir: 'rtl' | 'ltr'; romanLabel: string; roman: string; name: NameKind; nameRoman?: string; english?: string };
+  | { kind: 'result'; id: string; original: string; dir: 'rtl' | 'ltr'; romanLabel: string; roman: string; name: NameKind; nameRoman?: string; english?: string };
 
 export function processText(raw: string): View {
   const text = raw.trim();
@@ -16,7 +16,7 @@ export function processText(raw: string): View {
   if (!language) return { kind: 'error', message: 'No Urdu text was found in the selection.' };
   const { roman, name, nameRoman } = language.romanize(text);
   return {
-    kind: 'result', original: text, dir: language.dir, romanLabel: language.romanLabel, roman, name,
+    kind: 'result', id: crypto.randomUUID(), original: text, dir: language.dir, romanLabel: language.romanLabel, roman, name,
     ...(nameRoman && { nameRoman }),
     ...(name === 'full' && { english: roman }), // a name's meaning is not translated
   };

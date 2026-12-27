@@ -25,6 +25,8 @@ const files = [
   // Evaluation only, never shipped.
   { name: 'flores200.tar.gz', url: 'https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz' },
   { name: 'tatoeba.urd.tsv.bz2', url: 'https://downloads.tatoeba.org/exports/per_language/urd/urd_sentences.tsv.bz2', live: true },
+  { name: 'tatoeba.eng.bz2', url: 'https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2', live: true },
+  { name: 'tatoeba.links.bz2', url: 'https://downloads.tatoeba.org/exports/per_language/urd/urd-eng_links.tsv.bz2', live: true },
 ];
 
 await Promise.all(files.map(async (f) => {

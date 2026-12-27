@@ -1,11 +1,12 @@
 # Urdu to Roman Urdu and English
 
-A Chrome extension that works offline. Stage 1: selected Urdu text to Roman Urdu.
+A Chrome extension that works offline. So far: selected Urdu text to Roman Urdu and English.
 
 | Command | What it does |
 |---|---|
 | `npm install` | Installs the development tools |
 | `npm run data` | Downloads the source data and rebuilds the word lists (optional; they are included) |
+| `npm run models` | Downloads the translation model (262 MB) and prepares it. Needed once before building; requires [uv](https://docs.astral.sh/uv/) |
 | `npm run build` | Creates `dist/`, the folder Chrome loads |
 | `npm test` | Unit tests |
 | `npm run test:browser` | Tests the built extension in a real browser (see below) |
@@ -15,5 +16,7 @@ A Chrome extension that works offline. Stage 1: selected Urdu text to Roman Urdu
 The test browser (about 690 MB) is kept on this drive. In PowerShell, run `$env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.cache\browsers"` first, and once `npx playwright install chromium --no-shell`.
 
 To add a language, create `src/languages/<code>/` with a `LanguagePack` (see `src/core/types.ts`) and add it to `src/core/registry.ts`.
+
+`npm run build -- --model=opus` builds the alternative translator into `dist-opus/` (after `npm run models -- opus`). The comparison is in the [stage 2 report](docs/stage2-report.md).
 
 See [known limits](docs/known-limits.md) and the [third-party notices](THIRD_PARTY_NOTICES.md).

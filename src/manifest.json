@@ -2,19 +2,21 @@
   "manifest_version": 3,
   "name": "Urdu to Roman Urdu and English",
   "short_name": "Urdu Reader",
-  "version": "0.1.0",
-  "description": "Turns selected Urdu text into Roman Urdu. Works offline on your computer.",
+  "version": "0.2.0",
+  "description": "Turns selected Urdu text into Roman Urdu and English. Works offline on your computer.",
   "minimum_chrome_version": "120",
-  "permissions": ["activeTab", "scripting", "contextMenus", "storage"],
+  "permissions": ["activeTab", "scripting", "contextMenus", "offscreen", "storage"],
   "background": { "service_worker": "background.js" },
-  "action": { "default_title": "Urdu to Roman Urdu", "default_popup": "toolbar.html" },
+  "action": { "default_title": "Urdu to Roman Urdu and English", "default_popup": "toolbar.html" },
   "commands": {
     "romanize-selection": {
       "suggested_key": { "default": "Alt+Shift+U" },
-      "description": "Show the selected Urdu text in Roman Urdu"
+      "description": "Show the selected Urdu text in Roman Urdu and English"
     }
   },
+  "cross_origin_embedder_policy": { "value": "require-corp" },
+  "cross_origin_opener_policy": { "value": "same-origin" },
   "content_security_policy": {
-    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'"
+    "extension_pages": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'"
   }
 }

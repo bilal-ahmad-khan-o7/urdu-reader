@@ -1,6 +1,6 @@
 {
   "name": "urdu-roman-english-extension",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,12 +10,15 @@
     "test:browser": "node tools/build.mjs && playwright test",
     "check:package": "node tools/check-package.mjs",
     "data": "node tools/fetch-data.mjs && node tools/build-lexicon.mjs",
+    "models": "node tools/fetch-models.mjs",
     "evaluate": "node tools/evaluate.mjs"
   },
   "devDependencies": {
+    "@huggingface/tokenizers": "^0.3.0",
     "@playwright/test": "^1.66.1",
     "@types/chrome": "^0.3.10",
     "esbuild": "^0.28.2",
+    "onnxruntime-web": "^1.31.0-dev.20260914-8d85527a0",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
