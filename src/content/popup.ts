@@ -1,6 +1,7 @@
 // The result card. Runs in the page's isolated world, or in our own result window.
 import type { EnglishState } from '../core/messages.ts';
 import type { View } from '../core/process.ts';
+import type { RomanPart } from '../core/types.ts';
 import css from './popup.css';
 
 const TAG = 'urdu-reader-popup';
@@ -25,13 +26,37 @@ async function copy(text: string, root: ShadowRoot | HTMLElement): Promise<boole
   }
 }
 
-function section(label: string, text: string, root: ShadowRoot, dir: 'rtl' | 'ltr', lang: string): HTMLElement {
+/** An ambiguous word. A click, Enter or Space moves to its next reading. */
+function switchable(readings: string[]): HTMLElement {
+  let at = 0;
+  const word = el('span', { className: 'switch', tabIndex: 0 });
+  word.setAttribute('role', 'button');
+  const draw = () => {
+    const others = [...readings.slice(at + 1), ...readings.slice(0, at)];
+    word.textContent = readings[at]!;
+    word.ariaLabel = `${readings[at]}, switch to ${others[0]}`;
+    word.title = `Can also be read: ${others.join(', ')}. Click to switch.`;
+  };
+  const next = () => { at = (at + 1) % readings.length; draw(); };
+  word.addEventListener('click', next);
+  word.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); // Space would scroll the card
+    if (!e.repeat) next();
+  });
+  draw();
+  return word;
+}
+
+function section(label: string, text: string | RomanPart[], root: ShadowRoot, dir: 'rtl' | 'ltr', lang: string): HTMLElement {
+  const parts = typeof text === 'string' ? [text] : text.map((p) => (typeof p === 'string' ? p : switchable(p)));
+  const body = el('p', { className: `text ${dir}`, dir, lang }, ...parts);
   const button = el('button', { type: 'button', className: 'copy', textContent: 'Copy', ariaLabel: `Copy ${label}` });
   button.addEventListener('click', async () => {
-    button.textContent = (await copy(text, root)) ? 'Copied' : 'Copy failed';
+    const copied = await copy(body.textContent, root); // includes the readings chosen by the reader
+    button.textContent = copied ? 'Copied' : 'Copy failed';
     setTimeout(() => { button.textContent = 'Copy'; }, 1500);
   });
-  const body = el('p', { className: `text ${dir}`, dir, lang }, text);
   return el('section', {}, el('div', { className: 'head' }, el('h2', {}, label), button), body);
 }
 
@@ -111,7 +136,7 @@ function show(view: View, inWindow = false): boolean {
     message.setAttribute('role', 'alert');
     card.append(message);
   } else {
-    card.append(section('Original', view.original, root, view.dir, 'ur'), section(view.romanLabel, view.roman, root, 'ltr', 'ur-Latn'));
+    card.append(section('Original', view.original, root, view.dir, 'ur'), section(view.romanLabel, view.romanParts, root, 'ltr', 'ur-Latn'));
     if (view.name === 'possible') card.append(el('p', { className: 'note' }, `This can also be a name: ${view.nameRoman}`));
     if (view.english !== undefined) card.append(section('English', view.english, root, 'ltr', 'en'));
     else {

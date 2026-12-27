@@ -18,6 +18,9 @@ h2 { margin: 0; font-size: 12px; font-weight: 600; color: var(--muted); }
 p { margin: 4px 0 0; }
 .text { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 .text.rtl { text-align: right; font-family: "Noto Nastaliq Urdu", "Urdu Typesetting", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; font-size: 19px; line-height: 2; }
+.switch { cursor: pointer; border-radius: 3px; text-decoration: underline dotted var(--muted) 1px; text-underline-offset: 4px; }
+.switch:hover { color: var(--accent); text-decoration-color: currentColor; }
+.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .note { color: var(--muted); font-size: 13px; }
 .message { margin: 0; padding-right: 32px; }
 button { font: inherit; font-size: 13px; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 7px; padding: 3px 10px; cursor: pointer; }

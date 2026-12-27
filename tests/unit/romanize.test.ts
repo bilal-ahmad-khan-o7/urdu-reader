@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { urdu } from '../../src/languages/ur/index.ts';
+import { READINGS } from '../../src/languages/ur/readings.ts';
 
 const roman = (t: string) => urdu.romanize(t).roman;
 
@@ -17,6 +18,30 @@ describe('context words', () => {
     ['میں گھر میں ہوں', 'Main ghar mein hoon'],
     ['میں نے کہا', 'Main ne kaha'],
   ])('%s', (ur, want) => expect(roman(ur)).toBe(want));
+});
+
+describe('switchable readings', () => {
+  const readings = (t: string) => urdu.romanize(t).parts.filter((p) => typeof p !== 'string');
+  test('ambiguous words offer their other reading, the likely one first', () => {
+    expect(readings('اس نے کام کیا۔')).toEqual([['Us', 'Is'], ['kiya', 'kya']]);
+    expect(readings('میں گھر میں ہوں')).toEqual([['Main', 'Mein'], ['mein', 'main']]);
+    expect(readings('اسے')).toEqual([['Usay', 'Ise']]);
+  });
+  test('the parts always add up to the Roman text', () => {
+    const r = urdu.romanize('کیا اس نے "کل" کہا؟ Yes، اسی نے۔\nمیں!');
+    expect(r.parts.map((p) => (typeof p === 'string' ? p : p[0])).join('')).toBe(r.roman);
+  });
+  test('ordinary words, names and fixed phrases have no choice', () => {
+    for (const t of ['پانی ٹھنڈا ہے', 'عائشہ خان', 'کن فیا کن', 'ان شاء اللہ']) expect(readings(t)).toEqual([]);
+  });
+  test('a written zer or pesh settles it', () => {
+    expect(urdu.romanize('اُدھر').parts).toEqual(['Udhar']);
+    expect(urdu.romanize('اِس نے').parts.every((p) => typeof p === 'string')).toBe(true);
+  });
+  test.each(Object.entries(READINGS))('%s: the spelling we show is one of its readings', (word, options) => {
+    const [shown] = readings(`${word} پانی`);
+    expect([...shown!].map((s) => s.toLowerCase()).sort()).toEqual([...options].sort());
+  });
 });
 
 describe('names', () => {

@@ -1,5 +1,7 @@
 # Known limits
 
+Words with a dotted underline in the popup have another reading; click them, or press Tab and then Enter, to switch. The choice is not remembered, and does not change the English. The words are listed in `src/languages/ur/readings.ts`.
+
 ## Words that depend on context
 
 | Word | Readings | What the extension does | Still wrong when |
@@ -12,7 +14,7 @@
 | ملک | mulk / malik | "malik" next to a name | The surname stands alone |
 | دور | daur / door | "door" near verbs of moving or keeping away | Less common phrases |
 
-Not handled, so the most common spelling is always used: عالم (aalim / aalam), بنا (bana / bina), علم (ilm / alam), مہر (mehr / mohar), and "و" between words (always "wa", never the poetic "o").
+Not handled, so the most common spelling is always used: عالم (aalim / aalam), بنا (bana / bina), علم (ilm / alam), مہر (meher / mohar), بس (bas / bus), سر (sar / sir / sur), پل (pul / pal), سو (sau / so), کن (kun / kin), and "و" between words (always "wa", never the poetic "o").
 
 ## English
 

@@ -7,7 +7,12 @@ export interface Token {
   text: string;
   roman: string;
   source: Source;
+  /** Other ways to read this word, if it is ambiguous. */
+  others?: string[];
 }
+
+/** A stretch of Roman text: fixed, or a list of readings with the chosen one first. */
+export type RomanPart = string | string[];
 
 /**
  * 'full': the whole text is a name (two or more words), so its meaning must not be translated.
@@ -17,6 +22,8 @@ export type NameKind = 'none' | 'possible' | 'full';
 
 export interface RomanizeResult {
   roman: string;
+  /** The same text, cut up so that ambiguous words can be switched. */
+  parts: RomanPart[];
   tokens: Token[];
   name: NameKind;
   /** The name's spelling; set when `name` is not 'none'. */

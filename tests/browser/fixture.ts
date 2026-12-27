@@ -7,7 +7,7 @@ import { type BrowserContext, chromium, expect, type Page, test as base, type Wo
 
 const HOSTILE = `* { color: rgb(255, 0, 0) !important; font-size: 60px !important; display: block !important; direction: ltr !important; }`;
 const PAGES: Record<string, string> = {
-  '/': `<p id="ur">ہر کہانی کا انجام اچھا نہیں ہوتا</p><p id="en">Only English here</p><textarea id="box">پانی ٹھنڈا</textarea><p id="name">عائشہ خان</p><p id="maybe">نور</p><p id="phrase">كُن فَيا كُن</p>`,
+  '/': `<p id="ur">ہر کہانی کا انجام اچھا نہیں ہوتا</p><p id="en">Only English here</p><textarea id="box">پانی ٹھنڈا</textarea><p id="name">عائشہ خان</p><p id="maybe">نور</p><p id="switch">اس نے کیا کہا؟</p><p id="phrase">كُن فَيا كُن</p>`,
   '/hostile': `<style>${HOSTILE}</style><p id="ur">محبت</p>`,
   '/html': `<p id="ur">&lt;img src=x onerror="window.hacked=1"&gt; محبت &lt;script&gt;window.hacked=1&lt;/script&gt;</p>`,
   '/dialog': `<dialog id="d"><p id="ur">محبت</p></dialog><script nonce="n">d.showModal()</script>`,

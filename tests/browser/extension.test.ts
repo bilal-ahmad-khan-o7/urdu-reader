@@ -26,6 +26,34 @@ test('full names repeat as English; single name words are flagged', async ({ ext
   await expect(ext.page.locator('urdu-reader-popup')).toHaveCount(1); // the old card was replaced
 });
 
+test('ambiguous words can be switched by mouse and keyboard, and Copy follows', async ({ ext }) => {
+  await ext.context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: ext.url });
+  await ext.page.goto(ext.url + '/');
+  await ext.use('#switch');
+  const roman = texts(ext.page).nth(1), words = roman.locator('.switch');
+  const read = () => ext.page.evaluate(() => navigator.clipboard.readText());
+  await expect(roman).toHaveText('Us ne kya kaha?');
+  await expect(words).toHaveCount(2);
+  await expect(words.first()).toHaveCSS('text-decoration-line', 'underline');
+  await ext.page.screenshot({ path: 'test-results/popup-switch.png' });
+  await words.first().click();
+  await expect(roman).toHaveText('Is ne kya kaha?');
+  await card(ext.page).getByRole('button', { name: 'Copy Roman Urdu' }).click();
+  await expect.poll(read).toBe('Is ne kya kaha?');
+  // Keyboard only: Tab from the Copy button reaches the words; Enter and Space switch.
+  await ext.page.keyboard.press('Tab');
+  await ext.page.keyboard.press('Enter');
+  await expect(roman).toHaveText('Us ne kya kaha?');
+  await ext.page.keyboard.press('Tab');
+  await expect(card(ext.page).getByRole('button', { name: 'kya, switch to kiya' })).toBeFocused();
+  await ext.page.keyboard.press('Space');
+  await expect(roman).toHaveText('Us ne kiya kaha?');
+  await card(ext.page).getByRole('button', { name: 'Copy Roman Urdu' }).press('Enter');
+  await expect.poll(read).toBe('Us ne kiya kaha?');
+  await ext.page.keyboard.press('Escape');
+  await expect(card(ext.page)).toHaveCount(0);
+});
+
 test('a fixed expression shows its known meaning at once, without the translator', async ({ ext }) => {
   await ext.page.goto(ext.url + '/');
   await ext.use('#phrase');
