@@ -1,4 +1,5 @@
 // PG-OCR Urdu v1 (https://huggingface.co/loay/pg-ocr-urdu-v1) and its line finder. Everything specific to it is in this file.
+// How pictures are prepared for the two models, and the settings for finding lines, follow the author's program (pg_ocr/ in pg-ocr-shared-v1, Apache-2.0, copyright 2026 loay).
 import { ort } from '../translate/runtime.ts';
 import { bands, boxesFrom, merge } from './boxes.ts';
 import { crop, pixels, stretch, thinLight } from './canvas.ts';

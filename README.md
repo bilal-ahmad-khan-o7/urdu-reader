@@ -27,3 +27,18 @@ How the models were chosen is in the reports for [translation](docs/stage2-repor
 The [300 most common words](docs/common-words.md) and the [fixed expressions](docs/phrases.md) are listed for review.
 
 See [known limits](docs/known-limits.md) and the [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Licence
+
+The code and documents of this project are free to use under the [MIT licence](LICENSE). These parts belong to others or keep their own licence:
+
+| Part | Licence |
+|---|---|
+| `src/languages/ur/data/words.json` and `docs/common-words.md`, made from the Dakshina dataset | CC BY-SA 4.0 |
+| `src/languages/ur/data/names.json`, made from Wikidata | CC0 1.0 |
+| Tatoeba sentences in `tests/fixtures/context-tatoeba.tsv` and `docs/stage2-side-by-side.md` | CC BY 2.0 FR |
+| The steps and settings in `src/ocr/pg.ts` that follow the PG-OCR program | Apache-2.0 |
+| The files in `licences/` | those of their authors |
+| The models, which are downloaded and are not in this repository | MIT (IndicTrans2) and Apache-2.0 (PG-OCR) |
+
+Sources and credits are in the [third-party notices](THIRD_PARTY_NOTICES.md). A built extension contains the models and the word list, so whoever passes it on must keep those notices with it.

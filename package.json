@@ -2,6 +2,7 @@
   "name": "urdu-roman-english-extension",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
