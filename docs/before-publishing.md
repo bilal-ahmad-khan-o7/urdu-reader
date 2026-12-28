@@ -11,10 +11,10 @@ The text reader ([pg-ocr-urdu-v1](https://huggingface.co/loay/pg-ocr-urdu-v1)) a
 - Keep the author's message. If the training data becomes known, add it to the notices.
 - To swap the reader, change `src/ocr/pg.ts`, `src/ocr/files.json`, one line in `src/ocr/reader.ts` and the notices. The runner-up in the [comparison](stage3a-report.md) was clearly worse, so a swap would probably mean training our own (stage 3b).
 
-## Still needed
+## Settled
 
-1. **A public address for the privacy policy.** The store requires one. Put [privacy-policy.html](store/privacy-policy.html) on a page of your own.
-2. **Name and e-mail in the git history.** Only matters if this repository is published. Every commit carries the author's name and e-mail address. Decide first whether that is fine.
+1. **Privacy policy:** public at <https://bilal-ahmad-khan-o7.github.io/urdu-reader/store/privacy-policy.html>. It is made from [privacy-policy.html](store/privacy-policy.html) in this repository, so a change that is pushed also changes the page.
+2. **E-mail in the git history:** the commits carry a GitHub no-reply address.
 
 ## What only the project owner can do
 

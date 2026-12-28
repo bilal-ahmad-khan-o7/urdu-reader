@@ -2,6 +2,8 @@
 
 A Chrome extension that works offline. It turns Urdu into Roman Urdu and English: selected text, images, and any area of the screen you draw a box around (also in videos).
 
+Nothing you select is saved or sent anywhere: see the [privacy policy](https://bilal-ahmad-khan-o7.github.io/urdu-reader/store/privacy-policy.html).
+
 | Command | What it does |
 |---|---|
 | `npm install` | Installs the development tools |

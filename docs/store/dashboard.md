@@ -53,7 +53,9 @@ It is free and has no advertising. The open models and data it uses are listed, 
 | Store icon | `src/icons/128.png` |
 | Screenshots (1280 x 800) | the five files in `docs/store/screenshots/`, in the order of their numbers |
 | Small promo tile (440 x 280) | `docs/store/tile-440x280.png` |
-| Marquee tile, video, official URL, homepage | leave empty (optional) |
+| Homepage URL (optional) | https://github.com/bilal-ahmad-khan-o7/urdu-reader |
+| Support URL (optional) | https://github.com/bilal-ahmad-khan-o7/urdu-reader/issues |
+| Marquee tile, video, official URL | leave empty (optional) |
 | Mature content | No |
 
 The screenshots show real output of the extension. The sentences were written for them, and the photos are CC0 (free of rights). They show clear captions on calm backgrounds. Two earlier tries with white text over city lights and over waves were not readable for the extension, which is why the description warns about this. In picture 3 one word is misread and marked.
@@ -102,7 +104,7 @@ All JavaScript, WebAssembly and model files are in the package. The security pol
 - Leave the other kinds of data empty. The extension does not look for them.
 - Tick all three statements below the list (no sale to others, no use for other purposes, no use for credit decisions). All three are true.
 
-**Privacy policy:** the store needs a web address. Put [privacy-policy.html](privacy-policy.html) on any public page of yours and enter its address. It contains no name and no e-mail address.
+**Privacy policy:** enter <https://bilal-ahmad-khan-o7.github.io/urdu-reader/store/privacy-policy.html>
 
 ## Distribution
 
