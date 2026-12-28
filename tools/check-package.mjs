@@ -15,7 +15,7 @@ for (const size of [16, 32, 48, 128]) {
   const file = manifest.icons?.[size], png = file && files.some((f) => f.replaceAll('\\', '/') === file) ? readFileSync(`${DIST}/${file}`) : undefined;
   if (png?.toString('latin1', 1, 4) !== 'PNG' || png.readUInt32BE(16) !== size || png.readUInt32BE(20) !== size) problems.push(`icon of ${size} pixels is missing or has another size`);
 }
-for (const f of ['THIRD_PARTY_NOTICES.md', 'LICENSE-APACHE-2.0.txt', 'onnxruntime-ThirdPartyNotices.txt']) if (!files.includes(f)) problems.push(`licence text is missing: ${f}`);
+for (const f of ['THIRD_PARTY_NOTICES.md', 'LICENSE-APACHE-2.0.txt', 'onnxruntime-ThirdPartyNotices.txt', 'pg-ocr-NOTICE.txt']) if (!files.includes(f)) problems.push(`licence text is missing: ${f}`);
 for (const f of Object.keys(JSON.parse(readFileSync('src/ocr/files.json', 'utf8')))) if (!files.some((x) => x.replaceAll('\\', '/') === `ocr/${f}`)) problems.push(`text reader file is missing: ${f}`);
 if (!files.includes('ort-wasm-simd-threaded.wasm') || !files.some((f) => f.endsWith('.onnx'))) problems.push('translation files are missing');
 for (const f of files) {

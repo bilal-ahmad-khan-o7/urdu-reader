@@ -28,6 +28,7 @@ The licences below all allow free public distribution.
 ### PG-OCR Urdu v1 and its shared line finder (text in images)
 - Source: https://huggingface.co/loay/pg-ocr-urdu-v1, revision 375e323777f24ea68a5d2b34d09d40b7fdcd8318, and https://huggingface.co/loay/pg-ocr-shared-v1, revision c426844914311563b95d18ebf27262caaa5ffdb0
 - Licence: Apache-2.0, copyright 2026 loay, included as `LICENSE-APACHE-2.0.txt`. The files are not modified; `model_int8.onnx` and `det_dbnet_v2.onnx` were renamed to `reader.onnx` and `finder.onnx`.
+- The credits file that comes with the line finder is included as `pg-ocr-NOTICE.txt`, as the licence asks.
 - Their pages do not describe the training data.
 
 ### ONNX Runtime Web

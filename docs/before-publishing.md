@@ -5,7 +5,8 @@ Stage 5 prepared everything the store asks for. Nothing has been uploaded. Testi
 ## Open: do not upload until these are settled
 
 1. **What was PG-OCR trained on?** The text reader ([pg-ocr-urdu-v1](https://huggingface.co/loay/pg-ocr-urdu-v1)) and its line finder ([pg-ocr-shared-v1](https://huggingface.co/loay/pg-ocr-shared-v1)) are published under Apache-2.0, which allows free distribution. Their pages do not say what they were trained on. If the training material did not allow this use, the licence on the model might not hold.
-   - The project owner is asking the author.
+   - 28 December 2026: the author told the project owner that they may use it. That confirms the licence, but does not say what the training data was. The author's public pages, checked the same day, do not say it either.
+   - Still to ask: which data, for both files (the reader and the line finder), and under which licences.
    - A private or unlisted release counts as passing the files on too, so it has to wait as well.
    - If the answer is good, keep it (a link or the message) and add it to the notices. Then run `npm run package` again.
    - If the answer is bad or never comes, swap the reader. Only `src/ocr/pg.ts`, `src/ocr/files.json`, one line in `src/ocr/reader.ts` and the notices are specific to it. The runner-up in the [comparison](stage3a-report.md) was clearly worse, so a swap would probably mean training our own (stage 3b).
