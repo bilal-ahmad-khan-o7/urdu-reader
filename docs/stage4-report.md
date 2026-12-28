@@ -81,6 +81,6 @@ The faint watermark in mountain.png was not found at all. It is not in the resul
 
 None added. `storage` was removed because nothing uses it any more. Left: `activeTab`, `scripting`, `contextMenus`, `offscreen`.
 
-## Still open
+## Training data of the text reader
 
-The training data of the text reader. See [before publishing](before-publishing.md).
+Open when this report was written. What was decided later is in [before publishing](before-publishing.md).

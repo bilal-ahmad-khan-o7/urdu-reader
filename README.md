@@ -20,7 +20,7 @@ To run the browser tests on the unpacked ZIP file instead of `dist/`, set `BUILD
 
 To add a language, create `src/languages/<code>/` with a `LanguagePack` (see `src/core/types.ts`) and add it to `src/core/registry.ts`.
 
-How the models were chosen is in the reports for [translation](docs/stage2-report.md) and [reading images](docs/stage3a-report.md). The reader is easy to swap: see `src/ocr/reader.ts`. What is left to do before publishing, and one open question, are in [before publishing](docs/before-publishing.md).
+How the models were chosen is in the reports for [translation](docs/stage2-report.md) and [reading images](docs/stage3a-report.md). The reader is easy to swap: see `src/ocr/reader.ts`. What is left to do before publishing is in [before publishing](docs/before-publishing.md).
 
 The [300 most common words](docs/common-words.md) and the [fixed expressions](docs/phrases.md) are listed for review.
 

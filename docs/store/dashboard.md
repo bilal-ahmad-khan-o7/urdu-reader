@@ -2,7 +2,7 @@
 
 In the order of the dashboard's tabs. Copy the text in the boxes as it is.
 
-**Do not upload yet:** the question about the training data of the text reader is still open. See [before publishing](../before-publishing.md).
+What has to be ready first is in [before publishing](../before-publishing.md).
 
 ## Package
 
